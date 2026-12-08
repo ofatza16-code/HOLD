@@ -124,9 +124,6 @@ $('#req').onchange=()=>$('#othw').classList.toggle('hide',$('#req').value!=='อ
 try{$('#orderNo').value=localStorage.getItem('np_no')||'';const q=localStorage.getItem('np_req');if(q)$('#req').value=q;$('#req').onchange()}catch(e){}
 
 async function api(payload){
-  if (!API_URL || API_URL.includes('YOUR_DEPLOYMENT_ID')) {
-    throw new Error('ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html');
-  }
   const res = await fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
