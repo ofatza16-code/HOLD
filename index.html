@@ -4,12 +4,12 @@
 <style>
 :root{
   --bg:#eef2f6;--c:#ffffff;--t:#17212b;--m:#5e6d7e;--b:#d7dfe9;
-  --p:#0f6cbd;--ok:#12805c;--d:#c0392b;--warn:#c26d00;--soft:#e8f2fc;--ok-soft:#e6f6f0
+  --p:#0f6cbd;--ok:#12805c;--d:#c0392b;--warn:#c26d00;--soft:#e8f2fc;--ok-soft:#e6f6f0;--d-soft:#fdecea
 }
 @media(prefers-color-scheme:dark){
   :root{
     --bg:#0f141a;--c:#182029;--t:#edf2f7;--m:#94a3b8;--b:#2c3744;
-    --p:#3b9ae8;--ok:#2eb885;--d:#f87171;--warn:#f59e0b;--soft:#16293d;--ok-soft:#122b23
+    --p:#3b9ae8;--ok:#2eb885;--d:#f87171;--warn:#f59e0b;--soft:#16293d;--ok-soft:#122b23;--d-soft:#34191c
   }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -27,8 +27,10 @@ header{
 
 main{padding:12px;max-width:640px;margin:auto}
 .card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
-.step-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--p);background:var(--soft);padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.sec-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.step-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--p);background:var(--soft);padding:3px 10px;border-radius:99px}
 .step-tag.ok{color:var(--ok);background:var(--ok-soft)}
+.step-tag.warn{color:var(--warn);background:rgba(194,109,0,.14)}
 
 /* แถบตู้ที่เปิดอยู่ */
 .cabinet-bar{
@@ -63,9 +65,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 button.ok,.btn.ok{background:var(--ok);color:#fff}
 button.warn{background:var(--warn);color:#fff}
 button.xls{background:#1d6f42;color:#fff}
-button.s{height:40px;width:auto;padding:0 14px;font-size:14px;border-radius:10px}
-button.x{background:transparent;color:var(--d);border:1.5px solid var(--d)}
-.big{height:62px;font-size:18px;border-radius:14px}
+button.s{height:38px;width:auto;padding:0 12px;font-size:13px;border-radius:10px}
+button.x{background:var(--d-soft);color:var(--d);border:1px solid rgba(192,57,43,.25)}
+.big{height:60px;font-size:18px;border-radius:14px}
 
 .scan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:420px){.scan-grid{grid-template-columns:1fr}}
@@ -77,24 +79,40 @@ button.x{background:transparent;color:var(--d);border:1.5px solid var(--d)}
 details{margin-top:8px}
 details summary{color:var(--p);font-weight:600;padding:8px 0;cursor:pointer}
 
-/* รายการย่อยในตู้ */
+/* รายการย่อยในตู้ เรียง 1, 2, 3... จากบนลงล่าง */
 .mini-item{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  display:flex;align-items:center;gap:10px;
   padding:10px 0;border-top:1px solid var(--b)
 }
 .mini-item:first-of-type{border-top:0;padding-top:4px}
+.seq-num{
+  width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--p);
+  font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0
+}
 .mini-q{font-weight:700;font-size:18px;color:var(--ok);text-align:right;white-space:nowrap}
 
 /* การ์ดแสดงเป็นตู้ๆ ในหน้ารายการ */
 .cab-card{
   background:var(--c);border:1.5px solid var(--b);border-radius:16px;
-  padding:14px;margin-bottom:12px;cursor:pointer;transition:border-color .15s,transform .08s
+  padding:14px;margin-bottom:12px;transition:border-color .15s,transform .08s
 }
-.cab-card:active{transform:scale(.99);border-color:var(--p)}
-.cab-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cab-card-click{cursor:pointer}
+.cab-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cab-card-foot{display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--b)}
 .pill{
   background:var(--soft);color:var(--p);font-weight:700;font-size:13px;
   padding:5px 12px;border-radius:99px;white-space:nowrap
+}
+
+/* รายการติ๊กเลือกตู้ในหน้าใบเบิก */
+.check-cab{
+  display:flex;align-items:center;gap:12px;padding:12px;
+  border:1.5px solid var(--b);border-radius:12px;margin-bottom:8px;
+  background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s
+}
+.check-cab.on{border-color:var(--p);background:var(--soft)}
+.check-cab input[type="checkbox"]{
+  width:22px;height:22px;flex-shrink:0;accent-color:var(--p);cursor:pointer
 }
 
 .bar{
@@ -141,7 +159,7 @@ nav a.on{color:var(--p);font-weight:700}
 
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hide{display:none!important}
-.empty{text-align:center;color:var(--m);padding:36px 12px}
+.empty{text-align:center;color:var(--m);padding:28px 12px}
 </style></head><body>
 
 <header>
@@ -151,11 +169,10 @@ nav a.on{color:var(--p);font-weight:700}
 <div id="toast"></div>
 
 <main>
-  <!-- แท็บ 1: (1) หน้าเปิดตู้ -> (2) หน้าสแกน QR ในตู้ + แสดงรายการที่สแกนลงข้อมูล -->
+  <!-- แท็บ 1: เปิดตู้ -> สแกน QR ในตู้ -> รายการในตู้ (เรียง 1, 2, 3...) -->
   <section id="t1">
-    <!-- 1. หน้าเปิดตู้ (ยังไม่ต้องสแกน QR) -->
     <div class="card" id="openScreen">
-      <div class="step-tag">เปิดตู้ใบเบิก</div>
+      <div class="step-tag">ขั้นตอนที่ 1 · เปิดตู้ใบเบิก</div>
       <div class="ttl" style="margin-bottom:10px">ระบุเลขที่ใบเบิกเพื่อเปิดตู้</div>
       <div class="f">
         <label>เลขที่ใบเบิก *</label>
@@ -174,7 +191,6 @@ nav a.on{color:var(--p);font-weight:700}
       <button class="ok big" id="openCab">🔓 เปิดตู้ใบเบิก</button>
     </div>
 
-    <!-- 2. หน้าภายในตู้ (หลังเปิดตู้แล้วจึงเริ่มสแกน QR) -->
     <div id="insideScreen" class="hide">
       <div class="cabinet-bar">
         <div class="cab-top">
@@ -194,9 +210,8 @@ nav a.on{color:var(--p);font-weight:700}
         </div>
       </div>
 
-      <!-- ส่วนสแกน QR เพื่อลงข้อมูล -->
       <div class="card" id="scanBox">
-        <div class="step-tag">สแกน QR เพื่อลงข้อมูลในตู้</div>
+        <div class="step-tag">ขั้นตอนที่ 2 · สแกน QR เพื่อลงข้อมูล</div>
         <div class="scan-grid">
           <button class="big" id="cam">📷 สแกนกล้องสด</button>
           <label class="btn g big" for="pic" style="margin:0">🖼 ถ่ายรูป / เลือกรูป</label>
@@ -206,9 +221,8 @@ nav a.on{color:var(--p);font-weight:700}
         <input id="scan" style="margin-top:10px" placeholder="หรือยิงเครื่องสแกน / วางข้อความ QR แล้วกด Enter" autocomplete="off">
       </div>
 
-      <!-- ฟอร์มกรอกจำนวนและรายละเอียดหลังสแกน QR -->
       <div id="item" class="card hide">
-        <div class="step-tag ok">ข้อมูลจาก QR พร้อมบันทึก</div>
+        <div class="step-tag ok">ข้อมูลจาก QR พร้อมเพิ่มลงตู้</div>
         <div class="ttl" id="dsc"></div>
         <div class="meta-box" id="meta"></div>
         <div class="f">
@@ -232,15 +246,17 @@ nav a.on{color:var(--p);font-weight:700}
         </details>
       </div>
 
-      <!-- 3. แสดงรายการที่สแกนลงข้อมูลในตู้นี้ -->
+      <!-- รายการที่สแกนลงข้อมูลในตู้นี้ เรียง 1, 2, 3, ... จากบนลงล่าง -->
       <div class="card" id="cabItemsBox">
-        <div class="step-tag ok">รายการที่สแกนลงข้อมูลในตู้นี้</div>
+        <div class="sec-hd">
+          <span class="step-tag ok" style="margin:0">รายการที่สแกนลงข้อมูลในตู้นี้ (1 → ล่าสุด)</span>
+        </div>
         <div id="cabItemsList"></div>
       </div>
     </div>
   </section>
 
-  <!-- แท็บ 2: หน้ารายการแสดงเป็น "ตู้ๆ" -->
+  <!-- แท็บ 2: หน้ารายการแสดงเป็น "ตู้ๆ" พร้อมปุ่มลบตู้ -->
   <section id="t2" class="hide">
     <div id="cabGridView"></div>
     <div id="cabDetailView" class="hide">
@@ -250,17 +266,33 @@ nav a.on{color:var(--p);font-weight:700}
     </div>
   </section>
 
-  <!-- แท็บ 3: สร้าง PDF และ Export Excel -->
+  <!-- แท็บ 3: หน้าบันทึกใบเบิกสินค้า (สัดส่วนชัดเจน + ติ๊กเลือกตู้ที่จะ export) -->
   <section id="t3" class="hide">
+    <!-- ส่วนที่ 1: ติ๊กเลือกตู้ที่จะ Export -->
     <div class="card">
-      <div class="ttl" id="sum"></div>
-      <div class="mt">ระบบแยกใบตามเลขที่และผู้เบิก หน้าละ 10 รายการ</div>
-      <button class="ok big" id="pdf">📄 สร้าง PDF ใบเบิก</button>
+      <div class="sec-hd">
+        <span class="step-tag" style="margin:0">ส่วนที่ 1 · ติ๊กเลือกตู้ที่จะ Export</span>
+        <div style="display:flex;gap:6px">
+          <button class="s g" style="height:32px;padding:0 10px;font-size:12px" id="selAllCab">เลือกทั้งหมด</button>
+          <button class="s x" style="height:32px;padding:0 10px;font-size:12px" id="unselAllCab">ล้างติ๊ก</button>
+        </div>
+      </div>
+      <div class="mt" id="selCabSummary">เลือกตู้ที่ต้องการสร้างใบเบิก PDF</div>
+      <div id="cabCheckList"></div>
     </div>
 
+    <!-- ส่วนที่ 2: สร้าง PDF ใบเบิกจากตู้ที่ติ๊กเลือก -->
     <div class="card">
-      <div class="ttl">📊 Export ข้อมูลเป็น Excel (.xlsx)</div>
-      <div class="mt">เลือกส่งออกข้อมูลจากชีท Rec NP</div>
+      <div class="step-tag ok">ส่วนที่ 2 · สร้างไฟล์ PDF ใบเบิก</div>
+      <div class="ttl" id="sum"></div>
+      <div class="mt">สร้าง PDF เฉพาะตู้ที่ติ๊กเลือกด้านบน (แยกตามเลขที่+ผู้เบิก หน้าละ 10 รายการ)</div>
+      <button class="ok big" id="pdf">📄 สร้าง PDF ใบเบิก (ตามตู้ที่เลือก)</button>
+    </div>
+
+    <!-- ส่วนที่ 3: Export ข้อมูลเป็น Excel (.xlsx) -->
+    <div class="card">
+      <div class="step-tag warn">ส่วนที่ 3 · Export ข้อมูล Excel (.xlsx)</div>
+      <div class="ttl" style="margin-bottom:10px">ส่งออกตารางข้อมูลจากชีท Rec NP</div>
       <div class="f">
         <label>รูปแบบการเลือกข้อมูล</label>
         <select id="xlsMode">
@@ -279,7 +311,6 @@ nav a.on{color:var(--p);font-weight:700}
   </section>
 </main>
 
-<!-- 4. ปุ่มเพิ่มรายการเพื่อสแกนต่อ -->
 <div class="bar hide" id="bar">
   <button class="ok" id="save">➕ เพิ่มรายการเพื่อสแกนต่อ</button>
   <button class="x" id="clr">ยกเลิก</button>
@@ -288,7 +319,7 @@ nav a.on{color:var(--p);font-weight:700}
 <nav>
   <a data-t="1" class="on"><b>🔓</b>เปิดตู้/สแกน</a>
   <a data-t="2"><b>🗄️</b><span id="cnt">ตู้ (0)</span></a>
-  <a data-t="3"><b>📄</b>ใบเบิก/Excel</a>
+  <a data-t="3"><b>📄</b>ใบเบิก</a>
 </nav>
 
 <div id="cv">
@@ -312,7 +343,8 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 
 let M = {}, R = [], editId = null, busy = false, tt;
 let cabinetOpen = false;
-let selectedCabKey = null; // เก็บ key ของตู้ที่กำลังเปิดดูในแท็บ 2
+let selectedCabKey = null;
+let checkedCabs = new Set(); // เก็บ key ของตู้ที่ติ๊กเลือกสำหรับ Export PDF
 let html5Qr = null, cameras = [], camIdx = 0, scanning = false;
 
 const todayStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -366,6 +398,7 @@ function getCabinetItems() {
   return R.filter(r => r.orderNo === no && r.req === reqVal);
 }
 
+// 1. แสดงรายการที่สแกนลงข้อมูลในตู้นี้ เรียง 1, 2, 3, ... จากบนลงล่าง
 function renderCabinetInside() {
   const no = $('#orderNo').value.trim();
   const reqVal = getCurrentReq();
@@ -379,10 +412,11 @@ function renderCabinetInside() {
   $('#cabCount').textContent = items.length;
 
   $('#cabItemsList').innerHTML = items.length
-    ? items.slice().reverse().map((r, idx) => `
+    ? items.map((r, idx) => `
       <div class="mini-item">
+        <div class="seq-num">${idx + 1}</div>
         <div style="min-width:0;flex:1">
-          <div style="font-weight:700">${items.length - idx}. ${esc(r.desc || r.code)}</div>
+          <div style="font-weight:700">${esc(r.desc || r.code)}</div>
           <div style="font-size:13px;color:var(--m)">LPN ${esc(r.lpn)} · Line ${esc(r.line)} · MFG ${dmy(r.mfg)}${r.note ? ' · 📝 ' + esc(r.note) : ''}</div>
         </div>
         <div class="mini-q">${esc(r.qty)} <span style="font-size:12px;color:var(--m);font-weight:400">${esc(r.unit)}</span></div>
@@ -390,7 +424,6 @@ function renderCabinetInside() {
     : '<div class="empty" style="padding:18px 0">ยังไม่มีรายการในตู้นี้<br>กด "สแกนกล้องสด" หรือ "ถ่ายรูป" เพื่อเพิ่มรายการ</div>';
 }
 
-// 1. เปิดตู้ (ยังไม่ต้องสแกน QR)
 $('#openCab').onclick = () => {
   const no = $('#orderNo').value.trim();
   const reqVal = getCurrentReq();
@@ -443,6 +476,8 @@ async function api(payload) {
     const d = await api({ action: 'init' });
     M = d.master || {};
     R = d.rows || [];
+    // เริ่มต้นติ๊กเลือกทุกตู้ไว้ให้พร้อมใช้งานทันที
+    groupCabinets().forEach(c => checkedCabs.add(c.key));
     $('#syncSt').textContent = 'พร้อมใช้งาน';
     renderAll();
   } catch (e) {
@@ -483,7 +518,6 @@ function show() {
 $('#code').oninput = () => { lookup(); show(); };
 ['desc', 'lpn', 'line', 'ms', 'mfg', 'exp'].forEach(k => $('#' + k).addEventListener('input', show));
 
-// 2. หลังเปิดตู้แล้วจึงสแกน QR เพื่อลงข้อมูล
 function onScan(raw) {
   if (!cabinetOpen) {
     toast('กรุณาเปิดตู้ใบเบิกก่อนสแกน QR', 1);
@@ -569,7 +603,6 @@ function clr() {
 }
 $('#clr').onclick = clr;
 
-// 4. กด "เพิ่มรายการเพื่อสแกนต่อ"
 $('#save').onclick = async () => {
   if (busy) return;
   const v = {};
@@ -588,6 +621,7 @@ $('#save').onclick = async () => {
   try {
     const res = await api({ action: 'save', rec: v });
     R = res.rows;
+    checkedCabs.add(v.orderNo + '|' + v.req);
     clr();
     cabinetOpen = true;
     renderAll();
@@ -633,11 +667,34 @@ async function del(id) {
   }
 }
 
-// 5. แสดงรายการเป็น "ตู้ๆ" และเปิดดูรายการข้างในตู้ได้
+// 2. ฟังก์ชันลบตู้ทั้งตู้
+async function deleteCabinet(orderNo, reqVal, countItems) {
+  if (busy) return;
+  if (!confirm(`ยืนยันลบตู้เลขที่ "${orderNo}" (${reqVal}) ทั้งหมด ${countItems} รายการออกจากชีท?`)) return;
+  busy = true;
+  try {
+    const res = await api({ action: 'deleteCabinet', orderNo, req: reqVal });
+    R = res.rows;
+    const key = orderNo + '|' + reqVal;
+    checkedCabs.delete(key);
+    if (selectedCabKey === key) {
+      selectedCabKey = null;
+      $('#cabDetailView').classList.add('hide');
+      $('#cabGridView').classList.remove('hide');
+    }
+    renderAll();
+    toast(`🗑 ลบตู้เลขที่ ${orderNo} เรียบร้อยแล้ว`);
+  } catch (e) {
+    toast('ลบตู้ไม่สำเร็จ: ' + e.message, 1);
+  } finally {
+    busy = false;
+  }
+}
+
 function groupCabinets() {
   const map = {};
   R.forEach(r => {
-    const key = (r.orderNo || '-') + '||' + (r.req || '-');
+    const key = (r.orderNo || '-') + '|' + (r.req || '-');
     if (!map[key]) {
       map[key] = {
         key,
@@ -654,8 +711,7 @@ function groupCabinets() {
 
 function openCabinetDetail(key) {
   selectedCabKey = key;
-  const cabs = groupCabinets();
-  const cab = cabs.find(c => c.key === key);
+  const cab = groupCabinets().find(c => c.key === key);
   if (!cab) {
     selectedCabKey = null;
     $('#cabGridView').classList.remove('hide');
@@ -668,15 +724,19 @@ function openCabinetDetail(key) {
 
   const totalQty = cab.items.reduce((s, x) => s + (Number(x.qty) || 0), 0);
   $('#cabDetailHeader').innerHTML = `
-    <div class="step-tag ok">รายละเอียดภายในตู้</div>
+    <div class="sec-hd">
+      <span class="step-tag ok" style="margin:0">รายละเอียดภายในตู้</span>
+      <button class="s x" onclick="deleteCabinet('${esc(cab.orderNo).replace(/'/g, "\\'")}','${esc(cab.req).replace(/'/g, "\\'")}',${cab.items.length})">🗑 ลบตู้</button>
+    </div>
     <div class="ttl">ตู้เลขที่ ${esc(cab.orderNo)}</div>
     <div class="mt" style="margin-bottom:0">ผู้เบิก: <b>${esc(cab.req)}</b> · ${cab.items.length} รายการ · รวมจำนวน ${totalQty}</div>
   `;
 
-  $('#cabDetailList').innerHTML = cab.items.slice().reverse().map(r => `
+  $('#cabDetailList').innerHTML = cab.items.map((r, idx) => `
     <div class="card">
       <div class="it">
-        <div>
+        <div class="seq-num">${idx + 1}</div>
+        <div style="min-width:0;flex:1">
           <div style="font-weight:700">${esc(r.desc || r.code)}</div>
           <div class="mt" style="margin:2px 0 0">#${esc(r.no)} · LPN ${esc(r.lpn)}<br>Line ${esc(r.line)} · MFG ${dmy(r.mfg)}${r.note ? '<br>📝 ' + esc(r.note) : ''}</div>
         </div>
@@ -701,20 +761,28 @@ function renderCabs() {
   $('#cabGridView').innerHTML = cabs.length
     ? cabs.map(c => {
         const totalQty = c.items.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+        const encNo = esc(c.orderNo).replace(/'/g, "\\'");
+        const encReq = esc(c.req).replace(/'/g, "\\'");
+        const encKey = esc(c.key).replace(/'/g, "\\'");
         return `
-          <div class="cab-card" onclick="openCabinetDetail('${esc(c.key).replace(/'/g, "\\'")}')">
-            <div class="cab-card-head">
-              <div>
-                <div class="step-tag" style="margin-bottom:4px">🗄️ ตู้ใบเบิก</div>
-                <div class="ttl">เลขที่ ${esc(c.orderNo)}</div>
-                <div class="mt" style="margin:2px 0 0">ผู้เบิก: ${esc(c.req)}${c.date ? ' · ' + dmy(c.date) : ''}</div>
-              </div>
-              <div style="text-align:right">
-                <span class="pill">${c.items.length} รายการ</span>
-                <div style="font-size:13px;color:var(--m);margin-top:6px">รวม ${totalQty}</div>
+          <div class="cab-card">
+            <div class="cab-card-click" onclick="openCabinetDetail('${encKey}')">
+              <div class="cab-card-head">
+                <div>
+                  <div class="step-tag" style="margin-bottom:4px">🗄️ ตู้ใบเบิก</div>
+                  <div class="ttl">เลขที่ ${esc(c.orderNo)}</div>
+                  <div class="mt" style="margin:2px 0 0">ผู้เบิก: ${esc(c.req)}${c.date ? ' · ' + dmy(c.date) : ''}</div>
+                </div>
+                <div style="text-align:right">
+                  <span class="pill">${c.items.length} รายการ</span>
+                  <div style="font-size:13px;color:var(--m);margin-top:6px">รวม ${totalQty}</div>
+                </div>
               </div>
             </div>
-            <div style="font-size:13px;color:var(--p);font-weight:600;margin-top:10px">แตะเพื่อดูรายการข้างในตู้ →</div>
+            <div class="cab-card-foot">
+              <button class="s g" style="flex:1;margin:0" onclick="openCabinetDetail('${encKey}')">เปิดดูรายการในตู้ →</button>
+              <button class="s x" onclick="deleteCabinet('${encNo}','${encReq}',${c.items.length})">🗑 ลบตู้</button>
+            </div>
           </div>`;
       }).join('')
     : '<div class="empty">ยังไม่มีตู้ใบเบิก<br>ไปแท็บ "เปิดตู้/สแกน" เพื่อเปิดตู้และสแกนรายการ</div>';
@@ -724,19 +792,69 @@ function renderCabs() {
   }
 }
 
+// 3. หน้าใบเบิก: แสดงตู้ให้ติ๊กเลือก Export PDF
+function renderExportChecklist() {
+  const cabs = groupCabinets();
+  const validKeys = new Set(cabs.map(c => c.key));
+  checkedCabs = new Set([...checkedCabs].filter(k => validKeys.has(k)));
+
+  if (!cabs.length) {
+    $('#cabCheckList').innerHTML = '<div class="empty" style="padding:14px 0">ยังไม่มีตู้ให้เลือก</div>';
+    $('#selCabSummary').textContent = 'ยังไม่มีข้อมูลตู้';
+    $('#sum').textContent = '0 รายการพร้อมสร้างใบเบิก';
+    return;
+  }
+
+  $('#cabCheckList').innerHTML = cabs.map(c => {
+    const isChecked = checkedCabs.has(c.key);
+    const totalQty = c.items.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+    const encKey = esc(c.key).replace(/'/g, "\\'");
+    return `
+      <label class="check-cab ${isChecked ? 'on' : ''}">
+        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCabCheck('${encKey}', this.checked)">
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700">ตู้เลขที่ ${esc(c.orderNo)} · ${esc(c.req)}</div>
+          <div style="font-size:13px;color:var(--m)">${c.items.length} รายการ · รวม ${totalQty}</div>
+        </div>
+      </label>`;
+  }).join('');
+
+  const selectedCabs = cabs.filter(c => checkedCabs.has(c.key));
+  const selectedRowsCount = selectedCabs.reduce((s, c) => s + c.items.length, 0);
+  $('#selCabSummary').textContent = `ติ๊กเลือกแล้ว ${selectedCabs.length} จาก ${cabs.length} ตู้ (${selectedRowsCount} รายการ)`;
+  $('#sum').textContent = `${selectedRowsCount} รายการ (${selectedCabs.length} ตู้ที่เลือก) พร้อมสร้าง PDF`;
+}
+
+function toggleCabCheck(key, checked) {
+  if (checked) checkedCabs.add(key);
+  else checkedCabs.delete(key);
+  renderExportChecklist();
+}
+
+$('#selAllCab').onclick = () => {
+  groupCabinets().forEach(c => checkedCabs.add(c.key));
+  renderExportChecklist();
+};
+
+$('#unselAllCab').onclick = () => {
+  checkedCabs.clear();
+  renderExportChecklist();
+};
+
 function renderAll() {
-  $('#sum').textContent = `${R.length} รายการ (${groupCabinets().length} ตู้) พร้อมสร้างใบเบิก`;
   renderCabinetInside();
   renderCabs();
+  renderExportChecklist();
 }
 
 $('#pdf').onclick = async () => {
   if (busy) return;
-  if (!R.length) return toast('ยังไม่มีรายการ', 1);
+  const keys = [...checkedCabs];
+  if (!keys.length) return toast('กรุณาติ๊กเลือกอย่างน้อย 1 ตู้ก่อนสร้าง PDF', 1);
   busy = true;
   $('#pdf').textContent = 'กำลังสร้าง PDF...';
   try {
-    const res = await api({ action: 'pdf' });
+    const res = await api({ action: 'pdf', selectedKeys: keys });
     const fs = res.files || [];
     toast('✓ สร้าง PDF แล้ว ' + fs.length + ' ไฟล์');
     $('#links').innerHTML = fs.map(f => `
@@ -744,12 +862,12 @@ $('#pdf').onclick = async () => {
         <div style="font-weight:700;margin-bottom:8px;word-break:break-all">${esc(f.name)}</div>
         <a class="btn" download="${esc(f.name)}" href="data:application/pdf;base64,${f.b64}">⬇ ดาวน์โหลด PDF</a>
         <a class="btn g" target="_blank" href="${esc(f.url)}">เปิดใน Drive / แชร์</a>
-      </div>`).join('');
+      </div>`).join('') + $('#links').innerHTML;
   } catch (e) {
     toast('สร้าง PDF ไม่สำเร็จ: ' + e.message, 1);
   } finally {
     busy = false;
-    $('#pdf').textContent = '📄 สร้าง PDF ใบเบิก';
+    $('#pdf').textContent = '📄 สร้าง PDF ใบเบิก (ตามตู้ที่เลือก)';
   }
 };
 
