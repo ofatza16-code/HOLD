@@ -53,7 +53,7 @@ main{padding:14px;max-width:980px;margin:auto}
 .step-tag.ok{color:var(--ok);background:var(--ok-soft)}
 .step-tag.warn{color:var(--warn);background:var(--warn-soft)}
 
-/* แถบตู้ที่เปิดอยู่ */
+/* แถบตู้ที่สร้างและยืนยันเปิดแล้ว */
 .cabinet-bar{
   background:linear-gradient(135deg,#0284c7 0%,#059669 100%);color:#fff;
   border-radius:20px;padding:16px;margin-bottom:14px;
@@ -72,7 +72,7 @@ main{padding:14px;max-width:980px;margin:auto}
 }
 .cab-stat b{display:block;font-size:24px;line-height:1.1}
 .cab-stat span{font-size:11px;opacity:.95}
-.cab-btns{display:flex;gap:8px;margin-top:14px}
+.cab-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 
 label{display:block;font-size:13px;font-weight:700;color:var(--m);margin:0 0 5px}
 .f{margin-bottom:12px}.f:last-child{margin-bottom:0}
@@ -317,15 +317,17 @@ nav a.on{color:var(--p);font-weight:800}
 <div id="toast"></div>
 
 <main>
-  <!-- หน้า 1: เปิดตู้/เบิก -->
+  <!-- หน้า 1: สร้างตู้และยืนยันเปิดตู้ เพื่อใช้ Pick ในหน้า Pick list -->
   <section id="t1">
     <div class="card" id="openScreen">
-      <div class="step-tag">ขั้นตอนที่ 1 · เปิดตู้ใบเบิก</div>
-      <div class="ttl" style="margin:8px 0 12px">ระบุข้อมูลเพื่อเปิดตู้ใบเบิก</div>
+      <div class="step-tag">ขั้นตอนที่ 1 · สร้างตู้ใบเบิก</div>
+      <div class="ttl" style="margin:8px 0 4px">สร้างตู้ใหม่เพื่อนำไป Pick ในหน้า Pick list</div>
+      <div class="mt">กรอกข้อมูลตู้ให้ครบ แล้วกดยืนยันเปิดตู้ ระบบจะสร้างตู้เก็บไว้ให้เลือก Pick ต่อได้ทันที</div>
+
       <div class="row2 f">
         <div>
-          <label>เลขที่ใบเบิก *</label>
-          <input id="orderNo" placeholder="เช่น 001/12" autocomplete="off">
+          <label>เลขที่ใบเบิก / ชื่อตู้ *</label>
+          <input id="orderNo" placeholder="เช่น 001/12 หรือ CAB-01" autocomplete="off">
         </div>
         <div>
           <label>คลังสินค้า (WH) *</label>
@@ -347,14 +349,15 @@ nav a.on{color:var(--p);font-weight:800}
           <input id="oth" placeholder="พิมพ์ชื่อผู้เบิก">
         </div>
       </div>
-      <button class="ok big" id="openCab" style="margin-top:6px">🔓 เปิดตู้ใบเบิก</button>
+
+      <button class="ok big" id="openCab" style="margin-top:8px">✅ ยืนยันเปิดตู้ (สร้างตู้ไว้ Pick)</button>
     </div>
 
     <div id="insideScreen" class="hide">
       <div class="cabinet-bar">
         <div class="cab-top">
           <div>
-            <div style="font-size:12px;opacity:.92">🔓 ตู้ใบเบิกกำลังเปิดอยู่</div>
+            <div style="font-size:12px;opacity:.95">✅ ยืนยันเปิดตู้แล้ว · พร้อมสำหรับหน้า Pick list</div>
             <div class="cab-no" id="cabTitle">-</div>
             <div class="cab-sub" id="cabReq">-</div>
           </div>
@@ -364,14 +367,17 @@ nav a.on{color:var(--p);font-weight:800}
           </div>
         </div>
         <div class="cab-btns">
-          <button class="s" style="background:rgba(255,255,255,.22);color:#fff;flex:1" id="backOpen">↩ เปลี่ยนตู้/WH</button>
-          <button class="s ok" style="flex:1" onclick="tab(2)">📦 ไปหน้า Pick list →</button>
-          <button class="s warn" style="flex:1" id="closeCab">🔒 ไปหน้าปิดตู้</button>
+          <button class="s ok" style="flex:1.2" onclick="goPickCurrentCabinet()">📦 เปิดหน้า Pick list ตู้นี้ →</button>
+          <button class="s" style="background:rgba(255,255,255,.22);color:#fff;flex:1" id="backOpen">➕ สร้างตู้ใหม่</button>
+          <button class="s warn" style="flex:.9" id="closeCab">🔒 ไปหน้าปิดตู้</button>
         </div>
       </div>
 
       <div class="card" id="scanBox">
-        <div class="step-tag" style="margin-bottom:10px">ขั้นตอนที่ 2 · สแกน QR (ห้ามยิง QR ซ้ำในตู้เดิม)</div>
+        <div class="sec-hd" style="margin-bottom:10px">
+          <span class="step-tag">เพิ่มรายการลงตู้ (ไม่บังคับ หากสร้างตู้ไว้ Pick ก่อน)</span>
+          <span style="font-size:12px;color:var(--m)">ห้ามยิง QR ซ้ำในตู้เดิม</span>
+        </div>
         <div class="scan-grid">
           <button class="big" id="cam">📷 สแกนกล้องสด</button>
           <label class="btn g big" for="pic" style="margin:0">🖼 ถ่ายรูป / เลือกรูป</label>
@@ -408,7 +414,7 @@ nav a.on{color:var(--p);font-weight:800}
 
       <div class="card" id="cabItemsBox">
         <div class="sec-hd">
-          <span class="step-tag ok">รายการที่สแกนลงข้อมูลในตู้นี้</span>
+          <span class="step-tag ok">รายการในตู้นี้</span>
           <span style="font-size:12px;color:var(--m)">แตะเพื่อแก้ หรือกดปุ่มลบ</span>
         </div>
         <div id="cabItemsList"></div>
@@ -420,16 +426,16 @@ nav a.on{color:var(--p);font-weight:800}
   <section id="t2" class="hide">
     <div class="card">
       <div class="sec-hd">
-        <span class="step-tag ok">📦 หน้า Pick list (เช็กเบิกสินค้า)</span>
+        <span class="step-tag ok">📦 หน้า Pick list (เลือกตู้ที่เปิดไว้เพื่อ Pick)</span>
         <button class="xs ok" id="btnPickAll" onclick="markAllPicked()">✓ ติ๊กเบิกครบทั้งหมด</button>
       </div>
       <div class="f" style="margin-bottom:12px">
-        <label>เลือกตู้ใบเบิกที่ต้องการทำ Pick list</label>
+        <label>เลือกตู้ใบเบิกที่เปิดไว้</label>
         <select id="pickCabSelect" onchange="selectedPickCabKey=this.value;renderPickPage()"></select>
       </div>
       <div class="pick-progress">
         <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700">
-          <span id="pickCabLabel">ความคืบหน้าการเบิกสินค้า</span>
+          <span id="pickCabLabel">ความคืบหน้าการ Pick สินค้า</span>
           <span id="pickStatText" style="color:var(--ok)">0 / 0 รายการ</span>
         </div>
         <div class="pick-bar-bg">
@@ -438,8 +444,8 @@ nav a.on{color:var(--p);font-weight:800}
       </div>
       <div id="pickItemsList"></div>
       <div class="row2" style="margin-top:12px">
-        <button class="btn g" onclick="tab(3)">🔒 ไปหน้าปิดตู้</button>
-        <button class="btn ok" onclick="tab(4)">📊 ไปหน้าสรุปใบเบิก →</button>
+        <button class="btn g" onclick="tab(1)">➕ สร้าง/เปิดตู้อื่น</button>
+        <button class="btn ok" onclick="tab(3)">🔒 ไปหน้าปิดตู้ →</button>
       </div>
     </div>
   </section>
@@ -558,8 +564,8 @@ nav a.on{color:var(--p);font-weight:800}
 </div>
 
 <nav>
-  <a data-t="1" class="on"><b>🔓</b>เปิดตู้/เบิก</a>
-  <a data-t="2"><b>📦</b>Pick list</a>
+  <a data-t="1" class="on"><b>🗄️</b>สร้างตู้</a>
+  <a data-t="2"><b>📦</b><span id="pickCnt">Pick list (0)</span></a>
   <a data-t="3"><b>🔒</b><span id="cnt">ปิดตู้ (0)</span></a>
   <a data-t="4"><b>📊</b>สรุปใบเบิก</a>
 </nav>
@@ -575,7 +581,7 @@ nav a.on{color:var(--p);font-weight:800}
 
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbw_8vD4d2pcLvZcfltRDbvhlSg95hq4sMrjWM9n7IqI7KUGiBTnXkd23isQvv4cYUkj/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyIX7_gAc4eeWMAlCcTq53rgsulnQTKgmRXnC9ZYEJC_vk-E9llJ9BUdegbFRGjlEuC/exec';
 
 const REQ = ['NP-Fac1','NP-Fac2','NP-Fac3','QA-Fac1','QA-Fac2','QA-Fac3','PQC-Fac1','PQC-Fac2','PQC-Fac3'];
 const F = ['orderNo','lpn','code','line','desc','ms','mfg','exp','qty','unit','note'];
@@ -586,6 +592,7 @@ const jsStr = s => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
 let M = {}, R = [], editId = null, inlineEditId = null, busy = false, tt;
 let cabinetOpen = false;
+let openedCabinets = []; // เก็บตู้ที่ยืนยันเปิดตู้ไว้สำหรับหน้า Pick list
 let selectedCabKey = null;
 let selectedPickCabKey = null;
 let checkedCabs = new Set();
@@ -603,6 +610,35 @@ function toast(t, e) {
   o.style.display = 'block';
   clearTimeout(tt);
   tt = setTimeout(() => o.style.display = 'none', e ? 4000 : 2200);
+}
+
+function saveOpenedCabs_() {
+  try { localStorage.setItem('np_opened_cabs', JSON.stringify(openedCabinets)); } catch (e) {}
+}
+
+function loadOpenedCabs_() {
+  try {
+    const raw = localStorage.getItem('np_opened_cabs');
+    const arr = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(arr)) openedCabinets = arr;
+  } catch (e) {}
+}
+loadOpenedCabs_();
+
+function registerOpenedCabinet(orderNo, reqVal, whVal) {
+  const key = getCabKey(orderNo, reqVal, whVal);
+  if (!openedCabinets.some(c => c.key === key)) {
+    openedCabinets.unshift({
+      key,
+      orderNo: orderNo || '-',
+      req: reqVal || '-',
+      wh: whVal || 'WH1',
+      openedAt: new Date().toISOString().slice(0, 10)
+    });
+    saveOpenedCabs_();
+  }
+  selectedPickCabKey = key;
+  checkedCabs.add(key);
 }
 
 function tab(n) {
@@ -656,10 +692,17 @@ function getCabinetItems() {
   return R.filter(r => r.orderNo === no && r.req === reqVal && (r.wh || 'WH1') === whVal);
 }
 
-// แสดงรายการในตู้แบบเรียง 1, 2, 3... พร้อมปุ่มลบตรงแถวและแก้ไขด่วน
+function goPickCurrentCabinet() {
+  const no = $('#orderNo').value.trim();
+  const reqVal = getCurrentReq();
+  const whVal = getCurrentWh();
+  selectedPickCabKey = getCabKey(no, reqVal, whVal);
+  tab(2);
+}
+
 function renderCabinetRowsHtml(items) {
   if (!items.length) {
-    return '<div class="empty" style="padding:18px 0">ยังไม่มีรายการในตู้นี้<br>กด "สแกนกล้องสด" หรือ "ถ่ายรูป" เพื่อเพิ่มรายการ</div>';
+    return '<div class="empty" style="padding:18px 0">ตู้พร้อมสำหรับ Pick แล้ว — สามารถสแกนเพิ่มรายการหรือไปหน้า Pick list ได้เลย</div>';
   }
   return items.map((r, idx) => {
     const isEditing = inlineEditId === r.id;
@@ -707,20 +750,38 @@ function renderCabinetRowsHtml(items) {
   }).join('');
 }
 
-// หน้า Pick list
+// หน้า Pick list: แสดงเฉพาะตู้ที่เปิดไว้ (ทั้งที่ยืนยันเปิดตู้แล้วและที่มีรายการในระบบ)
+function getPickableCabinets() {
+  const grouped = groupCabinets();
+  const map = new Map();
+  openedCabinets.forEach(c => {
+    map.set(c.key, { ...c, items: [] });
+  });
+  grouped.forEach(c => {
+    if (map.has(c.key)) {
+      map.get(c.key).items = c.items;
+    } else {
+      map.set(c.key, c);
+    }
+  });
+  return Array.from(map.values());
+}
+
 function renderPickPage() {
-  const cabs = groupCabinets();
+  const cabs = getPickableCabinets();
+  $('#pickCnt').textContent = `Pick list (${cabs.length})`;
+
   const activeKey = cabinetOpen ? getCabKey($('#orderNo').value.trim(), getCurrentReq(), getCurrentWh()) : null;
   if (!selectedPickCabKey || !cabs.some(c => c.key === selectedPickCabKey)) {
     selectedPickCabKey = (activeKey && cabs.some(c => c.key === activeKey)) ? activeKey : (cabs[0] ? cabs[0].key : null);
   }
 
   if (!cabs.length) {
-    $('#pickCabSelect').innerHTML = '<option value="">ยังไม่มีตู้ใบเบิก</option>';
-    $('#pickCabLabel').textContent = 'ยังไม่มีรายการตู้';
+    $('#pickCabSelect').innerHTML = '<option value="">ยังไม่มีตู้ที่เปิดไว้</option>';
+    $('#pickCabLabel').textContent = 'ยังไม่มีตู้สำหรับ Pick';
     $('#pickStatText').textContent = '0 / 0 รายการ';
     $('#pickBarFill').style.width = '0%';
-    $('#pickItemsList').innerHTML = '<div class="empty">ยังไม่มีรายการในตู้<br>ไปที่หน้า "เปิดตู้/เบิก" เพื่อเปิดตู้และสแกนสินค้า</div>';
+    $('#pickItemsList').innerHTML = '<div class="empty">ยังไม่มีตู้ที่ยืนยันเปิดไว้<br>ไปที่หน้า "สร้างตู้" แล้วกด "ยืนยันเปิดตู้" เพื่อสร้างตู้ไว้ Pick</div>';
     return;
   }
 
@@ -737,6 +798,11 @@ function renderPickPage() {
   $('#pickStatText').textContent = `${pickedCount} / ${items.length} รายการ (${pct}%)`;
   $('#pickBarFill').style.width = pct + '%';
 
+  if (!items.length) {
+    $('#pickItemsList').innerHTML = `<div class="empty">ยืนยันเปิดตู้ <b>${esc(cab.orderNo)} (${esc(cab.wh)})</b> ไว้แล้ว แต่ยังไม่มีรายการสินค้าในตู้นี้<br>กลับไปหน้า "สร้างตู้" เพื่อสแกน QR เพิ่มรายการได้ครับ</div>`;
+    return;
+  }
+
   $('#pickItemsList').innerHTML = items.map((r, idx) => {
     const isPicked = r.picked === 'เบิกแล้ว';
     return `
@@ -748,7 +814,7 @@ function renderPickPage() {
           <div style="font-size:13px;font-weight:800;color:var(--p);margin-top:2px">จำนวนเบิก: ${esc(r.qty)} ${esc(r.unit)}</div>
         </div>
         <button class="pick-btn" onclick="togglePickItem('${jsStr(r.id)}')">
-          ${isPicked ? '✓ เบิกแล้ว' : '☐ กดเบิก'}
+          ${isPicked ? '✓ เบิกแล้ว' : '☐ กด Pick'}
         </button>
       </div>`;
   }).join('');
@@ -764,7 +830,7 @@ async function togglePickItem(id) {
     const res = await api({ action: 'save', rec: { ...orig, picked: nextStatus } });
     R = res.rows;
     renderAll();
-    toast(nextStatus === 'เบิกแล้ว' ? '✓ บันทึกเบิกสินค้าแล้ว' : 'ยกเลิกสถานะเบิกแล้ว');
+    toast(nextStatus === 'เบิกแล้ว' ? '✓ บันทึก Pick สินค้าแล้ว' : 'ยกเลิกสถานะ Pick แล้ว');
   } catch (e) {
     toast('อัปเดตสถานะไม่สำเร็จ: ' + e.message, 1);
   } finally {
@@ -774,11 +840,12 @@ async function togglePickItem(id) {
 
 async function markAllPicked() {
   if (busy) return;
-  const cab = groupCabinets().find(c => c.key === selectedPickCabKey);
+  const cab = getPickableCabinets().find(c => c.key === selectedPickCabKey);
   if (!cab) return toast('ไม่พบตู้ที่เลือก');
-  if (!cab.items.some(x => x.picked !== 'เบิกแล้ว')) return toast('เบิกครบทุกรายการในตู้นี้แล้ว');
+  if (!cab.items.length) return toast('ยังไม่มีรายการในตู้นี้');
+  if (!cab.items.some(x => x.picked !== 'เบิกแล้ว')) return toast('Pick ครบทุกรายการในตู้นี้แล้ว');
   busy = true;
-  toast('กำลังอัปเดตเบิกครบทั้งหมด...');
+  toast('กำลังอัปเดต Pick ครบทั้งหมด...');
   try {
     const res = await api({
       action: 'pickCabinet',
@@ -788,7 +855,7 @@ async function markAllPicked() {
     });
     R = res.rows;
     renderAll();
-    toast('✓ บันทึกเบิกครบทุกรายการในตู้แล้ว');
+    toast('✓ บันทึก Pick ครบทุกรายการในตู้แล้ว');
   } catch (e) {
     toast('อัปเดตไม่สำเร็จ: ' + e.message, 1);
   } finally {
@@ -851,31 +918,36 @@ function renderCabinetInside() {
   if (!cabinetOpen) return;
 
   const items = getCabinetItems();
-  $('#cabTitle').textContent = 'เลขที่ ' + no;
+  $('#cabTitle').textContent = 'ตู้เลขที่ ' + no;
   $('#cabReq').innerHTML = `<span class="wh-pill">${esc(whVal)}</span> <span>ผู้เบิก: ${esc(reqVal)}</span>`;
   $('#cabCount').textContent = items.length;
   $('#cabItemsList').innerHTML = renderCabinetRowsHtml(items);
 }
 
+// ยืนยันเปิดตู้ (สร้างตู้ไว้ Pick ในหน้า Pick list)
 $('#openCab').onclick = () => {
   const no = $('#orderNo').value.trim();
   const reqVal = getCurrentReq();
   const whVal = getCurrentWh();
-  if (!no) { $('#orderNo').focus(); return toast('กรอกเลขที่ใบเบิกก่อนเปิดตู้', 1); }
-  if (!whVal) { $('#wh').focus(); return toast('เลือกคลังสินค้า (WH) ก่อนเปิดตู้', 1); }
-  if (!reqVal) { $('#oth').focus(); return toast('ระบุผู้เบิกก่อนเปิดตู้', 1); }
+  if (!no) { $('#orderNo').focus(); return toast('กรอกเลขที่ใบเบิกก่อนยืนยันเปิดตู้', 1); }
+  if (!whVal) { $('#wh').focus(); return toast('เลือกคลังสินค้า (WH) ก่อนยืนยันเปิดตู้', 1); }
+  if (!reqVal) { $('#oth').focus(); return toast('ระบุผู้เบิกก่อนยืนยันเปิดตู้', 1); }
+
+  if (!confirm(`ยืนยันเปิดตู้เลขที่ "${no}" [${whVal}] (${reqVal}) เพื่อนำไป Pick ในหน้า Pick list ใช่หรือไม่?`)) return;
+
   try {
     localStorage.setItem('np_no', no);
     localStorage.setItem('np_req', $('#req').value);
     localStorage.setItem('np_wh', whVal);
   } catch (e) {}
+
+  registerOpenedCabinet(no, reqVal, whVal);
   cabinetOpen = true;
-  selectedPickCabKey = getCabKey(no, reqVal, whVal);
   inlineEditId = null;
   $('#item').classList.add('hide');
   bar();
-  renderCabinetInside();
-  toast(`🔓 เปิดตู้เลขที่ ${no} (${whVal}) แล้ว`);
+  renderAll();
+  toast(`✅ ยืนยันเปิดตู้ ${no} [${whVal}] แล้ว — พร้อมให้เลือกในหน้า Pick list`);
 };
 
 $('#backOpen').onclick = () => {
@@ -918,12 +990,19 @@ async function api(payload) {
     const d = await api({ action: 'init' });
     M = d.master || {};
     R = d.rows || [];
-    groupCabinets().forEach(c => checkedCabs.add(c.key));
+    groupCabinets().forEach(c => {
+      checkedCabs.add(c.key);
+      if (!openedCabinets.some(o => o.key === c.key)) {
+        openedCabinets.push({ key: c.key, orderNo: c.orderNo, req: c.req, wh: c.wh, openedAt: c.date || '' });
+      }
+    });
+    saveOpenedCabs_();
     $('#syncSt').textContent = 'พร้อมใช้งาน';
     renderAll();
   } catch (e) {
     $('#syncSt').textContent = 'ออฟไลน์';
     toast('โหลดข้อมูลไม่สำเร็จ: ' + e.message, 1);
+    renderAll();
   }
 })();
 
@@ -961,7 +1040,7 @@ $('#code').oninput = () => { lookup(); show(); };
 
 function onScan(raw) {
   if (!cabinetOpen) {
-    toast('กรุณาเปิดตู้ใบเบิกก่อนสแกน QR', 1);
+    toast('กรุณายืนยันเปิดตู้ก่อนสแกน QR', 1);
     return false;
   }
   const o = parse(raw);
@@ -1080,7 +1159,7 @@ $('#save').onclick = async () => {
   try {
     const res = await api({ action: 'save', rec: v });
     R = res.rows;
-    checkedCabs.add(getCabKey(v.orderNo, v.req, v.wh));
+    registerOpenedCabinet(v.orderNo, v.req, v.wh);
     clr();
     cabinetOpen = true;
     renderAll();
@@ -1118,6 +1197,8 @@ async function deleteCabinet(orderNo, reqVal, whVal, countItems) {
     const res = await api({ action: 'deleteCabinet', orderNo, req: reqVal, wh: whVal });
     R = res.rows;
     const key = getCabKey(orderNo, reqVal, whVal);
+    openedCabinets = openedCabinets.filter(c => c.key !== key);
+    saveOpenedCabs_();
     checkedCabs.delete(key);
     if (selectedCabKey === key) {
       selectedCabKey = null;
@@ -1226,7 +1307,7 @@ function renderCabs() {
             </div>
           </div>`;
       }).join('')
-    : '<div class="empty">ยังไม่มีตู้ใบเบิก<br>ไปที่หน้า "เปิดตู้/เบิก" เพื่อเปิดตู้และสแกนรายการ</div>';
+    : '<div class="empty">ยังไม่มีตู้ใบเบิก<br>ไปที่หน้า "สร้างตู้" เพื่อสร้างและยืนยันเปิดตู้</div>';
 
   if (selectedCabKey) {
     openCabinetDetail(selectedCabKey);
