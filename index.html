@@ -1,16 +1,24 @@
 <!DOCTYPE html><html lang="th"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f172a">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <title>บันทึกใบเบิกสินค้า (Rec NP)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f3f6fa;
+  --bg:#f4f7fb;
   --c:#ffffff;
+  --c-soft:#f8fafc;
   --t:#0f172a;
+  --t-sub:#334155;
   --m:#64748b;
   --b:#e2e8f0;
+  --b-strong:#cbd5e1;
   --p:#0284c7;
+  --p-hover:#0369a1;
   --p-soft:#e0f2fe;
   --ok:#059669;
+  --ok-hover:#047857;
   --ok-soft:#d1fae5;
   --warn:#d97706;
   --warn-soft:#fef3c7;
@@ -20,192 +28,246 @@
   --gs-green-soft:#e6f4ea;
   --gs-border:#dadce0;
   --gs-head:#f8f9fa;
-  --dk-bg:#0f172a;
-  --dk-card:#162033;
-  --dk-panel:#1e293b;
-  --dk-border:#2d3b52;
-  --dk-text:#f1f5f9;
-  --dk-muted:#94a3b8;
-  --shadow:0 8px 24px -6px rgba(15,23,42,.08),0 2px 6px -1px rgba(15,23,42,.04)
+  --shadow-sm:0 2px 8px rgba(15,23,42,.04);
+  --shadow:0 10px 28px -6px rgba(15,23,42,.07),0 2px 6px -1px rgba(15,23,42,.04);
+  --radius:20px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 'Sarabun',system-ui,-apple-system,sans-serif;overflow-x:hidden}
-body{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(136px + env(safe-area-inset-bottom))}
 
+/* Top Header */
 header{
-  position:sticky;top:0;z-index:15;
-  background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--b);color:var(--t);
-  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
-  display:flex;justify-content:space-between;align-items:center;gap:8px
+  padding:calc(12px + env(safe-area-inset-top)) 18px 12px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px
 }
-.hd-title{font-weight:800;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
-.hd-dot{width:10px;height:10px;border-radius:99px;background:var(--p)}
+.hd-title{font-weight:800;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.hd-logo{
+  width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;
+  box-shadow:0 4px 10px rgba(2,132,199,.25)
+}
 .badge{
   font-size:12px;background:var(--p-soft);color:var(--p);
-  padding:4px 10px;border-radius:99px;font-weight:700;white-space:nowrap
+  padding:5px 12px;border-radius:99px;font-weight:700;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px
 }
+.badge::before{content:"";width:7px;height:7px;border-radius:99px;background:currentColor}
 
-main{padding:14px;max-width:980px;margin:auto;transition:max-width .2s}
-main.full-screen{max-width:100%;padding:12px}
+/* Main Container */
+main{padding:16px;max-width:960px;margin:auto;transition:max-width .2s}
+main.full-screen{max-width:100%;padding:14px 16px}
 
 .card{
-  background:var(--c);border:1px solid var(--b);border-radius:20px;
-  padding:18px;margin-bottom:14px;box-shadow:var(--shadow)
+  background:var(--c);border:1px solid var(--b);border-radius:var(--radius);
+  padding:20px;margin-bottom:14px;box-shadow:var(--shadow)
 }
-.sec-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sec-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .step-tag{
   display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
-  color:var(--p);background:var(--p-soft);padding:4px 12px;border-radius:99px
+  color:var(--p);background:var(--p-soft);padding:5px 12px;border-radius:99px
 }
 .step-tag.ok{color:var(--ok);background:var(--ok-soft)}
 .step-tag.warn{color:var(--warn);background:var(--warn-soft)}
 .step-tag.err{color:var(--d);background:var(--d-soft)}
 
-label{display:block;font-size:13px;font-weight:700;color:var(--m);margin:0 0 5px}
-.f{margin-bottom:12px}.f:last-child{margin-bottom:0}
+label{display:block;font-size:13px;font-weight:700;color:var(--t-sub);margin:0 0 6px}
+.f{margin-bottom:14px}.f:last-child{margin-bottom:0}
 input,select{
-  width:100%;height:48px;padding:0 14px;border:1.5px solid var(--b);border-radius:12px;
-  background:#f8fafc;color:var(--t);font:inherit;font-size:16px;transition:all .15s
+  width:100%;height:48px;padding:0 14px;border:1.5px solid var(--b);border-radius:13px;
+  background:var(--c-soft);color:var(--t);font:inherit;font-size:16px;transition:all .15s
 }
-input:focus,select:focus{outline:none;border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(2,132,199,.12)}
+input:focus,select:focus{outline:none;border-color:var(--p);background:#fff;box-shadow:0 0 0 4px rgba(2,132,199,.1)}
 
+/* Quick WH Pills */
+.wh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wh-opt{
+  height:48px;border-radius:13px;border:1.5px solid var(--b);background:var(--c-soft);
+  color:var(--t-sub);font-weight:800;font-size:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;user-select:none
+}
+.wh-opt:hover{border-color:var(--p);background:#fff}
+.wh-opt.on{
+  background:var(--p-soft);border-color:var(--p);color:var(--p);
+  box-shadow:0 2px 8px rgba(2,132,199,.15)
+}
+
+/* Buttons */
 button,.btn{
   display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;
   border:0;border-radius:14px;background:var(--p);color:#fff;font-family:inherit;
-  font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;transition:transform .08s,opacity .15s
+  font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;
+  transition:transform .08s,background .15s,box-shadow .15s
 }
+button:hover,.btn:hover{background:var(--p-hover)}
 button:active,.btn:active{transform:scale(.98)}
 button:disabled{opacity:.5;cursor:not-allowed}
-.btn.g,button.g{background:#fff;color:var(--p);border:1.5px solid var(--p);height:46px;font-size:15px}
-.btn.g:hover,button.g:hover{background:var(--p-soft)}
-button.ok,.btn.ok{background:var(--ok);color:#fff}
+.btn.g,button.g{background:#fff;color:var(--p);border:1.5px solid var(--b-strong);height:46px;font-size:15px}
+.btn.g:hover,button.g:hover{background:var(--p-soft);border-color:var(--p)}
+button.ok,.btn.ok{background:var(--ok);color:#fff;box-shadow:0 4px 12px rgba(5,150,105,.22)}
+button.ok:hover,.btn.ok:hover{background:var(--ok-hover)}
 button.warn{background:var(--warn);color:#fff}
-button.s{height:38px;width:auto;padding:0 13px;font-size:13px;border-radius:10px}
-button.xs{height:32px;width:auto;padding:0 10px;font-size:12px;border-radius:8px}
+button.s{height:38px;width:auto;padding:0 14px;font-size:13px;border-radius:11px}
+button.xs{height:32px;width:auto;padding:0 10px;font-size:12px;border-radius:9px}
 button.x{background:var(--d-soft);color:var(--d);border:1px solid rgba(220,38,38,.2)}
-.big{height:58px;font-size:18px;border-radius:16px}
+button.x:hover{background:#fecaca}
+.big{height:56px;font-size:17px;border-radius:15px}
 
-.ttl{font-size:19px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
-.mt{color:var(--m);font-size:14px;margin:4px 0 12px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.ttl{font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--t)}
+.mt{color:var(--m);font-size:14px;margin:4px 0 14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
 
 /* =========================================================
-   DARK DASHBOARD UI สำหรับหน้า Pick list (อิงตามภาพต้นแบบ)
+   LIGHT MODERN DASHBOARD สำหรับหน้า Pick list
    ========================================================= */
-.dk-board{
-  background:var(--dk-bg);color:var(--dk-text);border-radius:18px;
-  overflow:hidden;border:1px solid var(--dk-border);
-  box-shadow:0 14px 32px rgba(15,23,42,.25);margin-bottom:14px
+.lt-board{
+  background:var(--c);color:var(--t);border-radius:var(--radius);
+  overflow:hidden;border:1px solid var(--b);
+  box-shadow:var(--shadow);margin-bottom:14px
 }
-.dk-topbar{
-  background:var(--dk-card);padding:14px 18px;border-bottom:1px solid var(--dk-border);
+.lt-topbar{
+  background:linear-gradient(to right,#ffffff,#f8fafc);
+  padding:16px 20px;border-bottom:1px solid var(--b);
   display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
 }
-.dk-brand{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.dk-brand span.sub{color:#f43f5e}
-.dk-top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lt-brand{font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--t)}
+.lt-brand span.sub{color:var(--p);font-weight:700}
 
-.dk-tab-strip{
-  display:flex;justify-content:center;gap:18px;background:var(--dk-bg);
-  border-bottom:1px solid var(--dk-border);padding:0 12px;overflow-x:auto
+/* Segmented Status Tabs */
+.lt-tab-strip{
+  display:flex;gap:8px;background:var(--c-soft);
+  border-bottom:1px solid var(--b);padding:10px 16px;overflow-x:auto
 }
-.dk-tab{
-  padding:12px 10px;font-size:14px;font-weight:700;color:var(--dk-muted);
-  cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;
-  display:flex;align-items:center;gap:6px;transition:all .15s
+.lt-tab{
+  padding:8px 14px;border-radius:12px;font-size:14px;font-weight:700;color:var(--m);
+  cursor:pointer;white-space:nowrap;border:1px solid transparent;
+  display:inline-flex;align-items:center;gap:7px;transition:all .15s;background:transparent
 }
-.dk-tab:hover{color:#fff}
-.dk-tab.on{color:#38bdf8;border-bottom-color:#38bdf8}
-.dk-pill-cnt{
-  background:var(--dk-panel);color:#e2e8f0;padding:1px 8px;border-radius:99px;font-size:12px
+.lt-tab:hover{color:var(--t);background:#fff}
+.lt-tab.on{
+  color:var(--p);background:#fff;border-color:var(--b);
+  box-shadow:var(--shadow-sm)
 }
-.dk-tab.on .dk-pill-cnt{background:#0284c7;color:#fff}
+.lt-pill-cnt{
+  background:#e2e8f0;color:var(--t-sub);padding:1px 8px;border-radius:99px;font-size:12px;font-weight:800
+}
+.lt-tab.on .lt-pill-cnt{background:var(--p-soft);color:var(--p)}
 
-.dk-filters{
-  padding:16px;background:var(--dk-bg);border-bottom:1px solid var(--dk-border);
-  display:flex;flex-direction:column;align-items:center;gap:12px
+/* Filter & Search Bar */
+.lt-filters{
+  padding:14px 18px;background:#fff;border-bottom:1px solid var(--b);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
 }
-.dk-date-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
-.dk-date-row label{color:var(--dk-muted);margin:0;font-size:13px}
-.dk-input{
-  height:38px!important;width:auto!important;min-width:140px;
-  background:var(--dk-panel)!important;border:1px solid var(--dk-border)!important;
-  color:#fff!important;border-radius:8px!important;font-size:13px!important;padding:0 10px!important
+.lt-date-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lt-date-row label{color:var(--t-sub);margin:0;font-size:13px;white-space:nowrap}
+.lt-input{
+  height:38px!important;width:auto!important;min-width:136px;
+  background:var(--c-soft)!important;border:1.5px solid var(--b)!important;
+  color:var(--t)!important;border-radius:10px!important;font-size:13px!important;padding:0 10px!important
 }
-.dk-btn{
-  height:38px;width:auto;padding:0 14px;border-radius:8px;font-size:13px;font-weight:700;
-  border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px
+.lt-input:focus{background:#fff!important;border-color:var(--p)!important}
+.lt-btn{
+  height:38px;width:auto;padding:0 14px;border-radius:10px;font-size:13px;font-weight:700;
+  border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s
 }
-.dk-btn.search{background:#64748b;color:#fff}
-.dk-btn.reset{background:transparent;border:1px solid #2563eb;color:#60a5fa}
-.dk-btn.amber{background:#f59e0b;color:#fff}
-.dk-btn.green{background:#16a34a;color:#fff}
-.dk-btn.blue{background:#2563eb;color:#fff}
-.dk-btn.slate{background:#475569;color:#e2e8f0}
+.lt-btn.search{background:var(--p);color:#fff}
+.lt-btn.search:hover{background:var(--p-hover)}
+.lt-btn.reset{background:#fff;border:1.5px solid var(--b-strong);color:var(--t-sub)}
+.lt-btn.reset:hover{background:var(--c-soft)}
+.lt-btn.amber{background:var(--warn-soft);color:#b45309;border:1px solid #fde68a}
+.lt-btn.green{background:var(--ok);color:#fff}
+.lt-btn.green:hover{background:var(--ok-hover)}
+.lt-btn.blue{background:var(--p-soft);color:var(--p);border:1px solid #bae6fd}
+.lt-btn.slate{background:#f1f5f9;color:var(--m);border:1px solid var(--b)}
 
-.dk-ctrl-bar{
+.lt-ctrl-bar{
   width:100%;display:flex;justify-content:space-between;align-items:center;
-  gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--dk-card);border-bottom:1px solid var(--dk-border);
-  font-size:13px;color:var(--dk-muted)
+  gap:10px;flex-wrap:wrap;padding:10px 18px;background:var(--c-soft);border-bottom:1px solid var(--b);
+  font-size:13px;color:var(--m)
 }
-.dk-table-wrap{width:100%;overflow-x:auto}
-.dk-table{width:100%;border-collapse:collapse;min-width:860px;color:var(--dk-text);font-size:13px}
-.dk-table th{
-  background:var(--dk-card);color:#cbd5e1;font-weight:700;padding:12px 14px;
-  border-bottom:1px solid var(--dk-border);text-align:center;white-space:nowrap
+.lt-table-wrap{width:100%;overflow-x:auto;background:#fff}
+.lt-table{width:100%;border-collapse:collapse;min-width:860px;color:var(--t);font-size:14px}
+.lt-table th{
+  background:var(--c-soft);color:var(--m);font-weight:800;padding:12px 14px;
+  border-bottom:1px solid var(--b);text-align:center;white-space:nowrap;font-size:13px
 }
-.dk-table td{
-  padding:14px 12px;border-bottom:1px solid var(--dk-border);vertical-align:middle;text-align:center
+.lt-table td{
+  padding:14px 12px;border-bottom:1px solid var(--b);vertical-align:middle;text-align:center
 }
-.dk-table tbody tr:hover{background:rgba(30,41,59,.65)}
+.lt-table tbody tr{transition:background .12s}
+.lt-table tbody tr:hover{background:#f8fafc}
 
-/* Timeline 4 จุดตามรูปต้นแบบ */
-.tl-wrap{min-width:340px;max-width:430px;margin:0 auto}
+/* Light Timeline 4 จุดตามรูปต้นแบบ */
+.tl-wrap{min-width:340px;max-width:440px;margin:0 auto}
 .tl-steps{display:flex;justify-content:space-between;position:relative;margin-bottom:8px}
 .tl-line-bg{
-  position:absolute;top:6px;left:12%;right:12%;height:2px;background:#334155;z-index:1
+  position:absolute;top:6px;left:12%;right:12%;height:2.5px;background:#e2e8f0;z-index:1;border-radius:99px
 }
 .tl-line-fill{
-  position:absolute;top:6px;left:12%;height:2px;background:#22c55e;z-index:2;transition:width .3s
+  position:absolute;top:6px;left:12%;height:2.5px;background:var(--ok);z-index:2;transition:width .3s;border-radius:99px
 }
 .tl-node{position:relative;z-index:3;flex:1;text-align:center}
 .tl-dot{
-  width:12px;height:12px;border-radius:99px;margin:0 auto 4px;
-  background:#475569;border:2px solid var(--dk-bg)
+  width:14px;height:14px;border-radius:99px;margin:0 auto 4px;
+  background:#cbd5e1;border:2.5px solid #fff;box-shadow:0 0 0 1px #cbd5e1
 }
-.tl-node.done .tl-dot{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.6)}
-.tl-node.cur .tl-dot{background:#38bdf8;box-shadow:0 0 8px rgba(56,189,248,.7)}
-.tl-lbl{font-size:11px;font-weight:700;color:#e2e8f0;line-height:1.2}
-.tl-node:not(.done):not(.cur) .tl-lbl{color:#64748b}
-.tl-time{font-size:10px;color:#94a3b8;margin-top:1px}
+.tl-node.done .tl-dot{background:var(--ok);box-shadow:0 0 0 2px var(--ok-soft)}
+.tl-node.cur .tl-dot{background:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+.tl-lbl{font-size:11px;font-weight:700;color:var(--t-sub);line-height:1.2}
+.tl-node:not(.done):not(.cur) .tl-lbl{color:#94a3b8}
+.tl-time{font-size:10px;color:var(--m);margin-top:1px}
 .tl-pbar{
-  width:100%;height:18px;background:#334155;border-radius:99px;overflow:hidden;position:relative
+  width:100%;height:18px;background:#e2e8f0;border-radius:99px;overflow:hidden;position:relative
 }
 .tl-pfill{
-  height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:99px;transition:width .3s
+  height:100%;background:linear-gradient(90deg,#10b981,#059669);border-radius:99px;transition:width .3s
 }
 .tl-ptxt{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)
+  font-size:11px;font-weight:800;color:#0f172a
 }
-.dk-task-box{
-  display:inline-block;padding:6px 12px;border:1px solid #2563eb;border-radius:8px;
-  color:#60a5fa;font-weight:700;font-size:12px;background:rgba(37,99,235,.12);cursor:pointer
+.tl-pfill[style*="100%"] + .tl-ptxt,
+.tl-pfill[style*="7"] + .tl-ptxt,
+.tl-pfill[style*="8"] + .tl-ptxt,
+.tl-pfill[style*="9"] + .tl-ptxt{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+
+.lt-task-box{
+  display:inline-block;padding:6px 14px;border:1.5px solid #bae6fd;border-radius:10px;
+  color:var(--p);font-weight:800;font-size:13px;background:var(--p-soft);cursor:pointer;
+  transition:all .15s
 }
-.dk-task-box:hover{background:rgba(37,99,235,.25)}
-.dk-tag-sub{
-  display:inline-block;margin-top:5px;padding:3px 10px;border:1px solid #2563eb;
-  border-radius:6px;color:#93c5fd;font-size:11px
+.lt-task-box:hover{background:#bae6fd;border-color:var(--p)}
+.lt-tag-sub{
+  display:inline-block;margin-top:5px;padding:2px 10px;border-radius:99px;
+  font-size:11px;font-weight:700;background:#f1f5f9;color:var(--t-sub)
+}
+.lt-tag-sub.st-open{background:var(--p-soft);color:var(--p)}
+.lt-tag-sub.st-proc{background:var(--warn-soft);color:#b45309}
+.lt-tag-sub.st-done{background:var(--ok-soft);color:var(--ok)}
+
+/* Light Hero Banner in Workspace */
+.ws-hero{
+  background:linear-gradient(135deg,#e0f2fe 0%,#f0fdf4 100%);
+  border:1.5px solid #bae6fd;border-radius:var(--radius);
+  padding:18px 20px;margin-bottom:14px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
+}
+.ws-stat-pill{
+  text-align:right;background:#fff;border:1px solid #bae6fd;
+  padding:10px 16px;border-radius:14px;box-shadow:var(--shadow-sm)
 }
 
-/* แผงสแกนและลงข้อมูลภายในตู้ (เมื่อกดเข้าตู้ในหน้า Pick list) */
+/* แผงสแกนและลงข้อมูลภายในตู้ */
 .scan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:440px){.scan-grid{grid-template-columns:1fr}}
 .meta-box{
-  background:#f8fafc;border:1px solid var(--b);border-radius:14px;
-  padding:12px 14px;font-size:14px;color:var(--m);margin-bottom:12px;white-space:pre-line
+  background:var(--c-soft);border:1px solid var(--b);border-radius:14px;
+  padding:12px 14px;font-size:14px;color:var(--t-sub);margin-bottom:12px;white-space:pre-line
 }
 #qty{height:60px;font-size:28px;font-weight:800;text-align:center;color:var(--ok);background:#fff}
 
@@ -214,7 +276,7 @@ button.x{background:var(--d-soft);color:var(--d);border:1px solid rgba(220,38,38
 .cab-row-main{display:flex;align-items:center;gap:10px}
 .cab-row-click{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer}
 .seq-num{
-  width:30px;height:30px;border-radius:10px;background:var(--p-soft);color:var(--p);
+  width:32px;height:32px;border-radius:10px;background:var(--p-soft);color:var(--p);
   font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0
 }
 .cab-row-info{flex:1;min-width:0;text-align:left}
@@ -225,72 +287,74 @@ button.x{background:var(--d-soft);color:var(--d);border:1px solid rgba(220,38,38
 .cab-row-unit{font-size:12px;color:var(--m);font-weight:600}
 
 .inline-editor{
-  margin-top:10px;padding:12px;border-radius:14px;
-  background:#f8fafc;border:1.5px solid var(--p)
+  margin-top:10px;padding:14px;border-radius:14px;
+  background:var(--c-soft);border:1.5px solid var(--p)
 }
 .inline-editor input,.inline-editor select{background:#fff;height:44px;font-size:15px}
 .inline-actions{display:flex;gap:8px;margin-top:10px}
 
 .pick-item{
-  display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--b);
-  border-radius:14px;margin-bottom:8px;background:#fff;transition:all .15s
+  display:flex;align-items:center;gap:12px;padding:13px;border:1.5px solid var(--b);
+  border-radius:16px;margin-bottom:8px;background:#fff;transition:all .15s
 }
 .pick-item.picked{background:#f0fdf4;border-color:#86efac}
 .pick-btn{
-  width:auto;min-width:100px;height:38px;padding:0 12px;font-size:13px;border-radius:10px;
-  background:var(--p-soft);color:var(--p);border:1px solid rgba(2,132,199,.25)
+  width:auto;min-width:104px;height:38px;padding:0 12px;font-size:13px;border-radius:10px;
+  background:var(--p-soft);color:var(--p);border:1px solid #bae6fd
 }
 .pick-item.picked .pick-btn{background:var(--ok);color:#fff;border:0}
 
 /* การ์ดหน้าปิดตู้ */
 .cab-card{
-  background:var(--c);border:1.5px solid var(--b);border-radius:20px;
-  padding:16px;margin-bottom:12px;box-shadow:var(--shadow)
+  background:var(--c);border:1.5px solid var(--b);border-radius:var(--radius);
+  padding:18px;margin-bottom:12px;box-shadow:var(--shadow)
 }
 .cab-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.cab-card-foot{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--b);flex-wrap:wrap}
+.cab-card-foot{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--b);flex-wrap:wrap}
 .pill{
   background:var(--ok-soft);color:var(--ok);font-weight:800;font-size:13px;
   padding:5px 12px;border-radius:99px;white-space:nowrap
 }
 
 /* =========================================================
-   GOOGLE SHEETS STYLE UI สำหรับหน้าสรุปใบเบิก (Auto Full-Width)
+   GOOGLE SHEETS STYLE UI สำหรับหน้าสรุปใบเบิก (Auto Full-Screen)
    ========================================================= */
 .gs-shell{
-  width:100%;background:#fff;border:1px solid var(--gs-border);border-radius:14px;
-  overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06);margin-bottom:14px
+  width:100%;background:#fff;border:1px solid var(--gs-border);border-radius:16px;
+  overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px
 }
 .gs-header{
-  background:#fff;padding:10px 14px;border-bottom:1px solid var(--gs-border);
+  background:#fff;padding:12px 16px;border-bottom:1px solid var(--gs-border);
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
 }
 .gs-title-wrap{display:flex;align-items:center;gap:10px}
 .gs-icon{
-  width:34px;height:34px;border-radius:8px;background:var(--gs-green);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex-shrink:0
+  width:36px;height:36px;border-radius:10px;background:var(--gs-green);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;flex-shrink:0
 }
-.gs-doc-title{font-size:16px;font-weight:700;color:#202124;line-height:1.2}
+.gs-doc-title{font-size:16px;font-weight:800;color:#202124;line-height:1.2}
 .gs-doc-sub{font-size:12px;color:#5f6368}
-.gs-actions{display:flex;gap:6px;flex-wrap:wrap}
+.gs-actions{display:flex;gap:8px;flex-wrap:wrap}
 .gs-btn{
-  height:36px;width:auto;padding:0 12px;border-radius:8px;font-size:13px;font-weight:700;
+  height:38px;width:auto;padding:0 14px;border-radius:10px;font-size:13px;font-weight:700;
   border:1px solid var(--gs-border);background:#fff;color:#3c4043;cursor:pointer
 }
 .gs-btn:hover{background:#f1f3f4}
 .gs-btn.primary{background:var(--gs-green);color:#fff;border-color:var(--gs-green)}
+.gs-btn.primary:hover{background:#137333}
 .gs-btn.blue{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.gs-btn.blue:hover{background:#1557b0}
 
 .gs-toolbar{
-  background:#edf2fa;padding:8px 12px;border-bottom:1px solid var(--gs-border);
+  background:#f1f5f9;padding:8px 14px;border-bottom:1px solid var(--gs-border);
   display:flex;align-items:center;gap:8px;flex-wrap:wrap
 }
 .gs-toolbar select,.gs-toolbar input{
-  height:34px;font-size:13px;padding:0 10px;border-radius:6px;border:1px solid #c7d0dc;background:#fff;width:auto
+  height:36px;font-size:13px;padding:0 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;width:auto
 }
 .gs-formula-bar{
   display:flex;align-items:center;background:#fff;border-bottom:1px solid var(--gs-border);
-  height:32px;font-size:13px;color:#3c4043
+  height:34px;font-size:13px;color:#3c4043
 }
 .gs-cell-ref{
   width:64px;text-align:center;font-weight:700;border-right:1px solid var(--gs-border);
@@ -303,17 +367,17 @@ button.x{background:var(--d-soft);color:var(--d);border:1px solid rgba(220,38,38
 .gs-fx-val{padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;color:#202124}
 
 .gs-grid-wrap{
-  width:100%;overflow-x:auto;max-height:calc(100vh - 340px);min-height:280px;background:#fff
+  width:100%;overflow-x:auto;max-height:calc(100vh - 330px);min-height:280px;background:#fff
 }
 .gs-table{
   width:100%;border-collapse:collapse;font-size:13px;color:#202124;min-width:920px
 }
 .gs-table th,.gs-table td{
-  border:1px solid #e0e0e0;padding:7px 9px;white-space:nowrap;text-align:left
+  border:1px solid #e2e8f0;padding:8px 10px;white-space:nowrap;text-align:left
 }
 .gs-table thead th{
   position:sticky;top:0;z-index:2;background:var(--gs-head);color:#5f6368;
-  font-weight:700;text-align:center;border-bottom:2px solid #c4c7c5;font-size:12px
+  font-weight:700;text-align:center;border-bottom:2px solid #cbd5e1;font-size:12px
 }
 .gs-table tr.gs-col-hdr td{
   background:#e6f4ea;color:#137333;font-weight:800;border-bottom:1.5px solid #a8dab5
@@ -327,21 +391,21 @@ button.x{background:var(--d-soft);color:var(--d);border:1px solid rgba(220,38,38
 .gs-num{text-align:right!important;font-variant-numeric:tabular-nums}
 .gs-center{text-align:center!important}
 .gs-badge-wh{
-  display:inline-block;padding:1px 7px;border-radius:4px;font-weight:700;font-size:11px;
-  background:#e8f0fe;color:#1967d2
+  display:inline-block;padding:2px 8px;border-radius:6px;font-weight:700;font-size:11px;
+  background:#e0f2fe;color:#0284c7
 }
 .gs-badge-st{
-  display:inline-block;padding:1px 7px;border-radius:4px;font-weight:700;font-size:11px
+  display:inline-block;padding:2px 8px;border-radius:6px;font-weight:700;font-size:11px
 }
 .gs-badge-st.done{background:#e6f4ea;color:#137333}
-.gs-badge-st.wait{background:#fef7e0;color:#b06000}
+.gs-badge-st.wait{background:#fef3c7;color:#b45309}
 
 .gs-sheet-tabs{
-  background:#f8f9fa;border-top:1px solid var(--gs-border);padding:8px 12px;
+  background:#f8f9fa;border-top:1px solid var(--gs-border);padding:8px 14px;
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px
 }
 .gs-tab-pill{
-  background:#fff;border:1px solid var(--gs-border);border-bottom:2px solid var(--gs-green);
+  background:#fff;border:1px solid var(--gs-border);border-bottom:2.5px solid var(--gs-green);
   color:var(--gs-green);font-weight:700;padding:4px 12px;border-radius:6px
 }
 
@@ -350,52 +414,61 @@ button.x{background:var(--d-soft);color:var(--d);border:1px solid rgba(220,38,38
 }
 .check-cab{
   display:flex;align-items:center;gap:10px;padding:10px 12px;
-  border:1px solid var(--gs-border);border-radius:10px;
+  border:1.5px solid var(--b);border-radius:12px;
   background:#fff;cursor:pointer;transition:all .15s
 }
 .check-cab.on{border-color:var(--gs-green);background:var(--gs-green-soft)}
 .check-cab input[type="checkbox"]{width:18px;height:18px;flex-shrink:0;accent-color:var(--gs-green);cursor:pointer}
 
 @media(max-width:640px){
-  main.full-screen{padding:8px}
-  .gs-shell{border-radius:10px}
+  main.full-screen{padding:10px}
+  .gs-shell{border-radius:12px}
   .gs-grid-wrap{max-height:58vh}
   .gs-table{font-size:12px}
-  .gs-table th,.gs-table td{padding:5px 7px}
+  .gs-table th,.gs-table td{padding:6px 8px}
 }
 
+/* Bottom Action & Navigation */
 .bar{
-  position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));
-  padding:10px 14px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
-  border-top:1px solid var(--b);display:flex;gap:8px;z-index:12;box-shadow:0 -6px 20px rgba(15,23,42,.08)
+  position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));
+  padding:10px 16px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+  border-top:1px solid var(--b);display:flex;gap:10px;z-index:15;box-shadow:0 -6px 20px rgba(15,23,42,.06)
 }
 .bar button:first-child{flex:2.2}
 .bar button+button{flex:1}
 
 nav{
   position:fixed;left:0;right:0;bottom:0;display:flex;
-  background:rgba(255,255,255,.97);backdrop-filter:blur(12px);
-  border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);z-index:15
+  background:rgba(255,255,255,.98);backdrop-filter:blur(14px);
+  border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);z-index:20;
+  box-shadow:0 -4px 16px rgba(15,23,42,.03)
 }
-nav a{flex:1;text-align:center;padding:8px 2px;color:var(--m);font-size:11px;cursor:pointer;user-select:none;white-space:nowrap}
-nav a b{display:block;font-size:19px;line-height:1.2}
+nav a{
+  flex:1;text-align:center;padding:8px 2px;color:var(--m);font-size:11px;
+  cursor:pointer;user-select:none;white-space:nowrap;transition:color .15s;position:relative
+}
+nav a b{display:block;font-size:19px;line-height:1.25}
 nav a.on{color:var(--p);font-weight:800}
+nav a.on::after{
+  content:"";position:absolute;top:0;left:28%;right:28%;height:3px;
+  background:var(--p);border-radius:0 0 99px 99px
+}
 
 #toast{
-  position:fixed;left:14px;right:14px;top:calc(64px + env(safe-area-inset-top));
+  position:fixed;left:14px;right:14px;top:calc(66px + env(safe-area-inset-top));
   padding:12px 16px;border-radius:14px;color:#fff;background:var(--ok);
-  z-index:60;display:none;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.2)
+  z-index:60;display:none;font-weight:700;box-shadow:0 12px 28px rgba(15,23,42,.18)
 }
 #toast.e{background:var(--d)}
 
 /* Modal ยืนยันรหัสผ่าน WT1234 */
 .modal-bg{
-  position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(4px);
+  position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(4px);
   z-index:50;display:flex;align-items:center;justify-content:center;padding:16px
 }
 .modal-box{
-  background:#fff;border-radius:20px;padding:20px;width:100%;max-width:380px;
-  box-shadow:0 20px 40px rgba(0,0,0,.25)
+  background:#fff;border:1px solid var(--b);border-radius:22px;padding:22px;
+  width:100%;max-width:380px;box-shadow:0 24px 48px rgba(15,23,42,.18)
 }
 
 #cv{position:fixed;inset:0;background:#000;z-index:55;display:none;flex-direction:column}
@@ -414,11 +487,11 @@ nav a.on{color:var(--p);font-weight:800}
 .cam-ctrl button.sw{background:rgba(255,255,255,.22);color:#fff;border:1px solid #fff}
 
 .hide{display:none!important}
-.empty{text-align:center;color:var(--m);padding:28px 12px}
+.empty{text-align:center;color:var(--m);padding:32px 12px}
 </style></head><body>
 
 <header>
-  <span class="hd-title"><span class="hd-dot"></span>บันทึกใบเบิกสินค้า (Rec NP)</span>
+  <span class="hd-title"><span class="hd-logo">NP</span>บันทึกใบเบิกสินค้า</span>
   <span class="badge" id="syncSt">กำลังเชื่อมต่อ...</span>
 </header>
 <div id="toast"></div>
@@ -431,23 +504,24 @@ nav a.on{color:var(--p);font-weight:800}
     <div class="card">
       <div class="step-tag">ขั้นตอนที่ 1 · เปิดตู้ใบเบิกใหม่</div>
       <div class="ttl" style="margin:10px 0 4px">เปิดตู้ใบเบิกสินค้า</div>
-      <div class="mt">ระบุเลขที่ใบเบิก คลังสินค้า และผู้เบิก เพื่อเปิดตู้เข้าสู่ระบบงาน (สถานะ <b>Open</b>) แล้วไปสแกนลงข้อมูลที่หน้า <b>Pick list</b></div>
+      <div class="mt">ระบุเลขที่ใบเบิก เลือกคลังสินค้า และผู้เบิก เพื่อเปิดตู้เข้าสู่ระบบงาน (สถานะ <b>Open</b>) จากนั้นไปลงข้อมูลสินค้าที่หน้า <b>Pick list</b></div>
 
-      <div class="row2 f">
-        <div>
-          <label>เลขที่ใบเบิก / ชื่อตู้ *</label>
-          <input id="orderNo" placeholder="เช่น 001/12 หรือ CAB-01" autocomplete="off">
-        </div>
-        <div>
-          <label>คลังสินค้า (WH) *</label>
-          <select id="wh">
-            <option value="WH1">WH1</option>
-            <option value="WH2">WH2</option>
-            <option value="WH3">WH3</option>
-            <option value="WH4">WH4</option>
-          </select>
-        </div>
+      <div class="f">
+        <label>เลขที่ใบเบิก / ชื่อตู้ *</label>
+        <input id="orderNo" placeholder="เช่น 001/12 หรือ CAB-01" autocomplete="off">
       </div>
+
+      <div class="f">
+        <label>คลังสินค้า (WH) *</label>
+        <div class="wh-grid" id="whPills">
+          <div class="wh-opt on" data-wh="WH1" onclick="selectWh('WH1')">WH1</div>
+          <div class="wh-opt" data-wh="WH2" onclick="selectWh('WH2')">WH2</div>
+          <div class="wh-opt" data-wh="WH3" onclick="selectWh('WH3')">WH3</div>
+          <div class="wh-opt" data-wh="WH4" onclick="selectWh('WH4')">WH4</div>
+        </div>
+        <input type="hidden" id="wh" value="WH1">
+      </div>
+
       <div class="row2 f">
         <div>
           <label>ผู้เบิก *</label>
@@ -459,7 +533,7 @@ nav a.on{color:var(--p);font-weight:800}
         </div>
       </div>
 
-      <button class="ok big" id="openCab" style="margin-top:12px">✅ ยืนยันเปิดตู้ (สร้างงาน Open)</button>
+      <button class="ok big" id="openCab" style="margin-top:14px">✅ ยืนยันเปิดตู้ (สร้างงาน Open)</button>
       <button class="btn g" style="margin-top:10px" onclick="tab(2)">📦 ไปหน้า Pick list เพื่อดูรายการตู้ทั้งหมด →</button>
     </div>
   </section>
@@ -468,45 +542,43 @@ nav a.on{color:var(--p);font-weight:800}
        หน้า 2: หน้า Pick list (หน้ารวมกิจกรรมตู้ทั้งหมด Open / On Process / Done)
        ========================================================= -->
   <section id="t2" class="hide">
-    <!-- มุมมองที่ 1: ตารางรวมกิจกรรมตู้ทั้งหมด (สไตล์ตามรูปที่แนบ) -->
+    <!-- มุมมองที่ 1: ตารางรวมกิจกรรมตู้ทั้งหมด (Light Modern Dashboard) -->
     <div id="pickBoardView">
-      <div class="dk-board">
-        <div class="dk-topbar">
-          <div class="dk-brand">Pick list &gt; <span class="sub">กิจกรรมตู้ใบเบิกทั้งหมด</span></div>
-          <div class="dk-top-actions">
-            <button class="dk-btn green" onclick="tab(1)">➕ เปิดตู้ใหม่</button>
-          </div>
+      <div class="lt-board">
+        <div class="lt-topbar">
+          <div class="lt-brand">Pick list &gt; <span class="sub">กิจกรรมตู้ใบเบิกทั้งหมด</span></div>
+          <button class="lt-btn green" onclick="tab(1)">➕ เปิดตู้ใหม่</button>
         </div>
 
         <!-- แถบแบ่งสถานะ Open / On Process / Done -->
-        <div class="dk-tab-strip">
-          <div class="dk-tab on" data-st="ALL" onclick="setPickFilter('ALL')">ทั้งหมด <span class="dk-pill-cnt" id="cntAll">0</span></div>
-          <div class="dk-tab" data-st="Open" onclick="setPickFilter('Open')">Open <span class="dk-pill-cnt" id="cntOpen">0</span></div>
-          <div class="dk-tab" data-st="On Process" onclick="setPickFilter('On Process')">On Process <span class="dk-pill-cnt" id="cntProc">0</span></div>
-          <div class="dk-tab" data-st="Done" onclick="setPickFilter('Done')">Done <span class="dk-pill-cnt" id="cntDone">0</span></div>
+        <div class="lt-tab-strip">
+          <div class="lt-tab on" data-st="ALL" onclick="setPickFilter('ALL')">ทั้งหมด <span class="lt-pill-cnt" id="cntAll">0</span></div>
+          <div class="lt-tab" data-st="Open" onclick="setPickFilter('Open')">Open <span class="lt-pill-cnt" id="cntOpen">0</span></div>
+          <div class="lt-tab" data-st="On Process" onclick="setPickFilter('On Process')">On Process <span class="lt-pill-cnt" id="cntProc">0</span></div>
+          <div class="lt-tab" data-st="Done" onclick="setPickFilter('Done')">Done <span class="lt-pill-cnt" id="cntDone">0</span></div>
         </div>
 
-        <!-- แถบค้นหาและตัวกรองตามรูป -->
-        <div class="dk-filters">
-          <div class="dk-date-row">
-            <label>Order Date</label>
-            <input type="date" id="pkDateStart" class="dk-input">
-            <span style="color:#94a3b8">-</span>
-            <input type="date" id="pkDateEnd" class="dk-input">
-            <button class="dk-btn search" onclick="renderPickBoard()">Search</button>
-            <button class="dk-btn reset" onclick="resetPickFilter()">Reset</button>
+        <!-- แถบค้นหาและตัวกรอง -->
+        <div class="lt-filters">
+          <div class="lt-date-row">
+            <label>Order Date:</label>
+            <input type="date" id="pkDateStart" class="lt-input">
+            <span style="color:var(--m)">-</span>
+            <input type="date" id="pkDateEnd" class="lt-input">
+            <button class="lt-btn search" onclick="renderPickBoard()">Search</button>
+            <button class="lt-btn reset" onclick="resetPickFilter()">Reset</button>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-            <button class="dk-btn amber" onclick="tab(4)">Export Summary</button>
-            <button class="dk-btn green" onclick="setPickFilter('Done')">Done Check</button>
-            <button class="dk-btn blue" onclick="setPickFilter('On Process')">On Process</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="lt-btn amber" onclick="tab(4)">📊 สรุปใบเบิก</button>
+            <button class="lt-btn blue" onclick="setPickFilter('On Process')">On Process</button>
+            <button class="lt-btn green" onclick="setPickFilter('Done')">Done</button>
           </div>
         </div>
 
-        <div class="dk-ctrl-bar">
+        <div class="lt-ctrl-bar">
           <div>
             Show
-            <select id="pkPageSize" class="dk-input" style="min-width:64px;height:32px!important" onchange="renderPickBoard()">
+            <select id="pkPageSize" class="lt-input" style="min-width:66px;height:34px!important" onchange="renderPickBoard()">
               <option value="10">10</option>
               <option value="25">25</option>
               <option value="50">50</option>
@@ -516,15 +588,15 @@ nav a.on{color:var(--p);font-weight:800}
           </div>
           <div style="display:flex;align-items:center;gap:6px">
             <span>Search:</span>
-            <input id="pkSearch" class="dk-input" style="min-width:190px;height:34px!important" placeholder="เลขที่ตู้ / คลัง / ผู้เบิก" oninput="renderPickBoard()">
+            <input id="pkSearch" class="lt-input" style="min-width:200px;height:34px!important" placeholder="เลขที่ตู้ / คลัง / ผู้เบิก" oninput="renderPickBoard()">
           </div>
         </div>
 
-        <div class="dk-table-wrap">
-          <table class="dk-table">
+        <div class="lt-table-wrap">
+          <table class="lt-table">
             <thead>
               <tr>
-                <th style="width:130px">Actions</th>
+                <th style="width:136px">Actions</th>
                 <th style="min-width:360px">Status ↕</th>
                 <th style="width:120px">Date ▲</th>
                 <th style="width:150px">Detail ↕</th>
@@ -541,27 +613,25 @@ nav a.on{color:var(--p);font-weight:800}
     <div id="pickWorkspaceView" class="hide">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
         <button class="btn g s" style="margin:0" onclick="closePickWorkspace()">← กลับหน้ารวม Pick list</button>
-        <div style="display:flex;gap:6px">
+        <div style="display:flex;gap:8px">
           <button class="s ok" onclick="markAllPickedInWorkspace()">✓ Pick ครบทั้งหมด</button>
           <button class="s warn" id="btnCloseFromWorkspace" onclick="closeCabinetFromWorkspace()">🔒 ปิดตู้นี้</button>
         </div>
       </div>
 
-      <div class="card" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border:0">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-          <div>
-            <div style="font-size:12px;color:#38bdf8;font-weight:700" id="wsStatusBadge">สถานะ: Open</div>
-            <div class="ttl" id="wsCabTitle" style="font-size:22px;margin-top:2px">-</div>
-            <div style="font-size:13px;color:#cbd5e1;margin-top:2px" id="wsCabSub">-</div>
-          </div>
-          <div style="text-align:right;background:rgba(255,255,255,.1);padding:8px 14px;border-radius:12px">
-            <b style="font-size:22px;display:block;line-height:1.1" id="wsCabStat">0 / 0</b>
-            <span style="font-size:11px;color:#cbd5e1">Pick แล้ว / ทั้งหมด</span>
-          </div>
+      <div class="ws-hero">
+        <div>
+          <span class="step-tag" id="wsStatusBadge">สถานะปัจจุบัน: Open</span>
+          <div class="ttl" id="wsCabTitle" style="font-size:22px;margin-top:6px">-</div>
+          <div style="font-size:14px;color:var(--t-sub);margin-top:2px" id="wsCabSub">-</div>
+        </div>
+        <div class="ws-stat-pill">
+          <b style="font-size:24px;display:block;line-height:1.1;color:var(--ok)" id="wsCabStat">0 / 0</b>
+          <span style="font-size:12px;color:var(--m);font-weight:700">Pick แล้ว / ทั้งหมด</span>
         </div>
       </div>
 
-      <!-- กล่องสแกน QR และลงข้อมูลสินค้า (ย้ายมาจากหน้าแรกมาไว้ที่นี่) -->
+      <!-- กล่องสแกน QR และลงข้อมูลสินค้า -->
       <div class="card" id="wsScanBox">
         <div class="sec-hd">
           <span class="step-tag">ลงข้อมูลสินค้าเข้าตู้ (สแกน QR Code)</span>
@@ -589,7 +659,7 @@ nav a.on{color:var(--p);font-weight:800}
           <input id="note" placeholder="ถ้ามี">
         </div>
         <details>
-          <summary>แก้ไขรายละเอียดอื่น (LPN, Code, Line, MFG, EXP, หน่วย)</summary>
+          <summary style="color:var(--p);font-weight:700;cursor:pointer;padding:6px 0">แก้ไขรายละเอียดอื่น (LPN, Code, Line, MFG, EXP, หน่วย)</summary>
           <div class="f"><label>LPN</label><input id="lpn"></div>
           <div class="f"><label>Code</label><input id="code" inputmode="numeric"></div>
           <div class="f"><label>Description</label><input id="desc"></div>
@@ -612,7 +682,7 @@ nav a.on{color:var(--p);font-weight:800}
   </section>
 
   <!-- =========================================================
-       หน้า 3: หน้าปิดตู้ (แสดงตู้ที่ปิดไปแล้ว + แก้ไขได้เมื่อใส่รหัส WT1234)
+       หน้า 3: หน้าปิดตู้ (แสดงตู้ที่ปิดไปแล้ว + แก้ไขต้องใส่รหัส WT1234)
        ========================================================= -->
   <section id="t3" class="hide">
     <div id="closedGridView"></div>
@@ -633,7 +703,7 @@ nav a.on{color:var(--p);font-weight:800}
        หน้า 4: หน้าสรุปใบเบิก (ปรับ Layout อัตโนมัติ เต็มจอทั้งเว็บและมือถือ)
        ========================================================= -->
   <section id="t4" class="hide">
-    <div class="card" style="padding:14px">
+    <div class="card" style="padding:16px">
       <div class="sec-hd" style="margin-bottom:8px">
         <span class="step-tag ok">เลือกตู้ใบเบิกที่ต้องการสรุป / ออกเอกสาร</span>
         <div style="display:flex;gap:6px">
@@ -641,7 +711,7 @@ nav a.on{color:var(--p);font-weight:800}
           <button class="xs x" id="unselAllCab">ล้างติ๊ก</button>
         </div>
       </div>
-      <div class="mt" id="selCabSummary" style="margin-bottom:8px">เลือกตู้ที่ต้องการสร้างใบเบิก</div>
+      <div class="mt" id="selCabSummary" style="margin-bottom:10px">เลือกตู้ที่ต้องการสร้างใบเบิก</div>
       <div class="check-cab-grid" id="cabCheckList"></div>
     </div>
 
@@ -763,7 +833,7 @@ nav a.on{color:var(--p);font-weight:800}
 
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwpQCQOIPOrJ2Gqi3zy-1I8XPA8u5JJj6L0LtbA4cEBcsTJdnZOtcZ08t-Bhcrev-TN/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycby-2BhUsHqI5vnjWrNcIYjk-bHEz6bqQt8sakaxTkEl_dRNOQhQ7s80bGrA1fUVFwKd/exec';
 const EDIT_CLOSED_PASS = 'WT1234';
 
 const REQ = ['NP-Fac1','NP-Fac2','NP-Fac3','QA-Fac1','QA-Fac2','QA-Fac3','PQC-Fac1','PQC-Fac2','PQC-Fac3'];
@@ -774,13 +844,13 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 const jsStr = s => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
 let M = {}, R = [], editId = null, inlineEditId = null, busy = false, tt;
-let openedCabinets = [];   // ตู้ที่เปิดไว้ [{key, orderNo, req, wh, openedAt, openedTime}]
-let closedCabMap = {};     // เก็บเวลาปิดตู้ { [key]: { closedAt, closedTime } }
-let unlockedClosedKeys = new Set(); // ตู้ที่ปลดล็อกด้วยรหัส WT1234 แล้วในเซสชันนี้
+let openedCabinets = [];
+let closedCabMap = {};
+let unlockedClosedKeys = new Set();
 
 let pickStatusFilter = 'ALL';
-let activeWorkspaceKey = null; // ตู้ที่กำลังเปิดเข้าไปลงข้อมูลในหน้า Pick list
-let selectedClosedKey = null;  // ตู้ที่กำลังแก้ไขในหน้า ปิดตู้
+let activeWorkspaceKey = null;
+let selectedClosedKey = null;
 let pendingUnlockKey = null;
 let checkedCabs = new Set();
 let html5Qr = null, cameras = [], camIdx = 0, scanning = false;
@@ -789,6 +859,13 @@ const todayStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).t
 $('#xlsStart').value = todayStr;
 $('#xlsEnd').value = todayStr;
 $('#xlsMode').onchange = () => $('#xlsDateBox').classList.toggle('hide', $('#xlsMode').value !== 'date');
+
+function selectWh(wh) {
+  $('#wh').value = wh;
+  document.querySelectorAll('#whPills .wh-opt').forEach(el => {
+    el.classList.toggle('on', el.dataset.wh === wh);
+  });
+}
 
 function nowTimeStr() {
   const d = new Date();
@@ -829,7 +906,6 @@ function tab(n) {
     $('#t' + i).classList.toggle('hide', i != n);
     document.querySelector(`nav a[data-t="${i}"]`).classList.toggle('on', i == n);
   });
-  // ปรับ Layout เต็มจออัตโนมัติสำหรับหน้าสรุปใบเบิก (4) และหน้า Pick list (2)
   $('#mainWrap').classList.toggle('full-screen', n == 4 || n == 2);
 
   if (n == 2) {
@@ -907,10 +983,6 @@ function getAllCabinets() {
     const pickedCount = cab.items.filter(x => x.picked === 'เบิกแล้ว').length;
     const isClosed = Boolean(closedCabMap[cab.key]) || (total > 0 && cab.items.every(x => x.closed === 'ปิดตู้แล้ว'));
 
-    // คำนวณสถานะตามเงื่อนไข:
-    // - Open: เปิดตู้แล้ว ยังไม่มีรายการหรือยังไม่ได้เริ่ม Pick
-    // - On Process: มีรายการสินค้าและกำลังดำเนินการ Pick (ยังไม่ครบ 100%)
-    // - Done: Pick ครบ 100% หรือปิดตู้เรียบร้อยแล้ว
     let stage = 'Open';
     let pct = 0;
     if (isClosed) {
@@ -953,7 +1025,7 @@ $('#openCab').onclick = () => {
   const reqVal = getCurrentReq();
   const whVal = getCurrentWh();
   if (!no) { $('#orderNo').focus(); return toast('กรุณากรอกเลขที่ใบเบิกก่อนเปิดตู้', 1); }
-  if (!whVal) { $('#wh').focus(); return toast('กรุณาเลือกคลังสินค้า (WH)', 1); }
+  if (!whVal) { return toast('กรุณาเลือกคลังสินค้า (WH)', 1); }
   if (!reqVal) { $('#oth').focus(); return toast('กรุณาระบุผู้เบิก', 1); }
 
   const key = getCabKey(no, reqVal, whVal);
@@ -974,7 +1046,6 @@ $('#openCab').onclick = () => {
   }
   checkedCabs.add(key);
 
-  // เคลียร์ช่องเลขที่ใบเบิกให้พร้อมเปิดตู้ถัดไป และพาไปหน้า Pick list
   $('#orderNo').value = '';
   toast(`✅ เปิดตู้ ${no} [${whVal}] (${reqVal}) เรียบร้อย — สถานะ Open`);
   updateNavBadges();
@@ -986,7 +1057,7 @@ $('#openCab').onclick = () => {
    ========================================================= */
 function setPickFilter(st) {
   pickStatusFilter = st;
-  document.querySelectorAll('.dk-tab').forEach(el => {
+  document.querySelectorAll('.lt-tab').forEach(el => {
     el.classList.toggle('on', el.dataset.st === st);
   });
   renderPickBoard();
@@ -1027,7 +1098,7 @@ function renderPickBoard() {
   }).slice(0, limit);
 
   if (!filtered.length) {
-    $('#pkTableBody').innerHTML = `<tr><td colspan="5" style="padding:32px;color:#94a3b8">ไม่พบรายการตู้ในหมวดนี้ — กด "เปิดตู้ใหม่" เพื่อเริ่มต้น</td></tr>`;
+    $('#pkTableBody').innerHTML = `<tr><td colspan="5" style="padding:36px;color:var(--m)">ไม่พบรายการตู้ในหมวดนี้ — กด "เปิดตู้ใหม่" เพื่อเริ่มต้น</td></tr>`;
     return;
   }
 
@@ -1037,19 +1108,20 @@ function renderPickBoard() {
     const s3Done = c.pickedCount === c.total && c.total > 0;
     const s4Done = c.isClosed;
     const fillW = s4Done ? '76%' : (s3Done ? '52%' : (s2Done ? '26%' : '0%'));
+    const stCls = c.stage === 'Done' ? 'st-done' : (c.stage === 'On Process' ? 'st-proc' : 'st-open');
 
     return `
       <tr>
         <td>
           <div style="display:flex;flex-direction:column;gap:6px;align-items:center">
-            <button class="dk-btn green" style="width:112px;justify-content:center" onclick="openPickWorkspace('${jsStr(c.key)}')">
+            <button class="lt-btn green" style="width:118px;justify-content:center" onclick="openPickWorkspace('${jsStr(c.key)}')">
               ${c.isClosed ? 'ดูรายการ' : 'ลงข้อมูล / Pick'}
             </button>
             ${!c.isClosed ? `
-              <button class="dk-btn blue" style="width:112px;justify-content:center" onclick="quickCloseCabinet('${jsStr(c.key)}')">
+              <button class="lt-btn blue" style="width:118px;justify-content:center" onclick="quickCloseCabinet('${jsStr(c.key)}')">
                 🔒 ปิดตู้
               </button>` : `
-              <button class="dk-btn slate" style="width:112px;justify-content:center" onclick="tab(3)">
+              <button class="lt-btn slate" style="width:118px;justify-content:center" onclick="tab(3)">
                 ปิดตู้แล้ว
               </button>`}
           </div>
@@ -1086,15 +1158,15 @@ function renderPickBoard() {
             </div>
           </div>
         </td>
-        <td style="font-weight:700;color:#e2e8f0">${esc(c.date || '-')}</td>
+        <td style="font-weight:700;color:var(--t-sub)">${esc(c.date || '-')}</td>
         <td>
-          <div style="font-weight:800;font-size:15px;color:#38bdf8">${esc(c.wh)}</div>
-          <div style="font-weight:700;margin:2px 0">${c.pickedCount} / ${c.total}</div>
-          <div style="font-size:12px;color:#94a3b8">User : ${esc(c.req)}</div>
+          <div style="font-weight:800;font-size:15px;color:var(--p)">${esc(c.wh)}</div>
+          <div style="font-weight:800;margin:2px 0;color:var(--t)">${c.pickedCount} / ${c.total}</div>
+          <div style="font-size:12px;color:var(--m)">User : ${esc(c.req)}</div>
         </td>
         <td>
-          <div class="dk-task-box" onclick="openPickWorkspace('${jsStr(c.key)}')">${esc(c.orderNo)}</div><br>
-          <span class="dk-tag-sub">${esc(c.stage)}</span>
+          <div class="lt-task-box" onclick="openPickWorkspace('${jsStr(c.key)}')">${esc(c.orderNo)}</div><br>
+          <span class="lt-tag-sub ${stCls}">${esc(c.stage)}</span>
         </td>
       </tr>`;
   }).join('');
