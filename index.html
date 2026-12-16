@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8fafc">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f172a">
 <title>บันทึกใบเบิกสินค้า (Rec NP)</title>
 <style>
 :root{
@@ -20,15 +20,21 @@
   --gs-green-soft:#e6f4ea;
   --gs-border:#dadce0;
   --gs-head:#f8f9fa;
-  --shadow:0 8px 24px -6px rgba(15,23,42,.06),0 2px 6px -1px rgba(15,23,42,.04)
+  --dk-bg:#0f172a;
+  --dk-card:#162033;
+  --dk-panel:#1e293b;
+  --dk-border:#2d3b52;
+  --dk-text:#f1f5f9;
+  --dk-muted:#94a3b8;
+  --shadow:0 8px 24px -6px rgba(15,23,42,.08),0 2px 6px -1px rgba(15,23,42,.04)
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 'Sarabun',system-ui,-apple-system,sans-serif}
-body{padding-bottom:calc(155px + env(safe-area-inset-bottom))}
+html,body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 'Sarabun',system-ui,-apple-system,sans-serif;overflow-x:hidden}
+body{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 
 header{
-  position:sticky;top:0;z-index:10;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  position:sticky;top:0;z-index:15;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
   border-bottom:1px solid var(--b);color:var(--t);
   padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
   display:flex;justify-content:space-between;align-items:center;gap:8px
@@ -40,10 +46,12 @@ header{
   padding:4px 10px;border-radius:99px;font-weight:700;white-space:nowrap
 }
 
-main{padding:14px;max-width:980px;margin:auto}
+main{padding:14px;max-width:980px;margin:auto;transition:max-width .2s}
+main.full-screen{max-width:100%;padding:12px}
+
 .card{
   background:var(--c);border:1px solid var(--b);border-radius:20px;
-  padding:16px;margin-bottom:14px;box-shadow:var(--shadow)
+  padding:18px;margin-bottom:14px;box-shadow:var(--shadow)
 }
 .sec-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .step-tag{
@@ -52,27 +60,7 @@ main{padding:14px;max-width:980px;margin:auto}
 }
 .step-tag.ok{color:var(--ok);background:var(--ok-soft)}
 .step-tag.warn{color:var(--warn);background:var(--warn-soft)}
-
-/* แถบตู้ที่สร้างและยืนยันเปิดแล้ว */
-.cabinet-bar{
-  background:linear-gradient(135deg,#0284c7 0%,#059669 100%);color:#fff;
-  border-radius:20px;padding:16px;margin-bottom:14px;
-  box-shadow:0 10px 24px -8px rgba(2,132,199,.35)
-}
-.cab-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.cab-no{font-size:22px;font-weight:800;line-height:1.2}
-.cab-sub{font-size:14px;opacity:.95;margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.wh-pill{
-  background:rgba(255,255,255,.25);padding:2px 10px;border-radius:99px;
-  font-weight:800;font-size:13px;letter-spacing:.02em
-}
-.cab-stat{
-  text-align:right;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);
-  padding:8px 14px;border-radius:14px;min-width:86px
-}
-.cab-stat b{display:block;font-size:24px;line-height:1.1}
-.cab-stat span{font-size:11px;opacity:.95}
-.cab-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.step-tag.err{color:var(--d);background:var(--d-soft)}
 
 label{display:block;font-size:13px;font-weight:700;color:var(--m);margin:0 0 5px}
 .f{margin-bottom:12px}.f:last-child{margin-bottom:0}
@@ -83,39 +71,145 @@ input,select{
 input:focus,select:focus{outline:none;border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(2,132,199,.12)}
 
 button,.btn{
-  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;
   border:0;border-radius:14px;background:var(--p);color:#fff;font-family:inherit;
   font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;transition:transform .08s,opacity .15s
 }
 button:active,.btn:active{transform:scale(.98)}
 button:disabled{opacity:.5;cursor:not-allowed}
-.btn.g,button.g{background:#fff;color:var(--p);border:1.5px solid var(--p);height:48px;font-size:15px}
+.btn.g,button.g{background:#fff;color:var(--p);border:1.5px solid var(--p);height:46px;font-size:15px}
 .btn.g:hover,button.g:hover{background:var(--p-soft)}
 button.ok,.btn.ok{background:var(--ok);color:#fff}
 button.warn{background:var(--warn);color:#fff}
-button.xls{background:#0f766e;color:#fff}
 button.s{height:38px;width:auto;padding:0 13px;font-size:13px;border-radius:10px}
 button.xs{height:32px;width:auto;padding:0 10px;font-size:12px;border-radius:8px}
 button.x{background:var(--d-soft);color:var(--d);border:1px solid rgba(220,38,38,.2)}
-.big{height:60px;font-size:18px;border-radius:16px}
-
-.scan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:440px){.scan-grid{grid-template-columns:1fr}}
+.big{height:58px;font-size:18px;border-radius:16px}
 
 .ttl{font-size:19px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
-.mt{color:var(--m);font-size:14px;margin:4px 0 10px}
+.mt{color:var(--m);font-size:14px;margin:4px 0 12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+
+/* =========================================================
+   DARK DASHBOARD UI สำหรับหน้า Pick list (อิงตามภาพต้นแบบ)
+   ========================================================= */
+.dk-board{
+  background:var(--dk-bg);color:var(--dk-text);border-radius:18px;
+  overflow:hidden;border:1px solid var(--dk-border);
+  box-shadow:0 14px 32px rgba(15,23,42,.25);margin-bottom:14px
+}
+.dk-topbar{
+  background:var(--dk-card);padding:14px 18px;border-bottom:1px solid var(--dk-border);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
+}
+.dk-brand{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dk-brand span.sub{color:#f43f5e}
+.dk-top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.dk-tab-strip{
+  display:flex;justify-content:center;gap:18px;background:var(--dk-bg);
+  border-bottom:1px solid var(--dk-border);padding:0 12px;overflow-x:auto
+}
+.dk-tab{
+  padding:12px 10px;font-size:14px;font-weight:700;color:var(--dk-muted);
+  cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;
+  display:flex;align-items:center;gap:6px;transition:all .15s
+}
+.dk-tab:hover{color:#fff}
+.dk-tab.on{color:#38bdf8;border-bottom-color:#38bdf8}
+.dk-pill-cnt{
+  background:var(--dk-panel);color:#e2e8f0;padding:1px 8px;border-radius:99px;font-size:12px
+}
+.dk-tab.on .dk-pill-cnt{background:#0284c7;color:#fff}
+
+.dk-filters{
+  padding:16px;background:var(--dk-bg);border-bottom:1px solid var(--dk-border);
+  display:flex;flex-direction:column;align-items:center;gap:12px
+}
+.dk-date-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.dk-date-row label{color:var(--dk-muted);margin:0;font-size:13px}
+.dk-input{
+  height:38px!important;width:auto!important;min-width:140px;
+  background:var(--dk-panel)!important;border:1px solid var(--dk-border)!important;
+  color:#fff!important;border-radius:8px!important;font-size:13px!important;padding:0 10px!important
+}
+.dk-btn{
+  height:38px;width:auto;padding:0 14px;border-radius:8px;font-size:13px;font-weight:700;
+  border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px
+}
+.dk-btn.search{background:#64748b;color:#fff}
+.dk-btn.reset{background:transparent;border:1px solid #2563eb;color:#60a5fa}
+.dk-btn.amber{background:#f59e0b;color:#fff}
+.dk-btn.green{background:#16a34a;color:#fff}
+.dk-btn.blue{background:#2563eb;color:#fff}
+.dk-btn.slate{background:#475569;color:#e2e8f0}
+
+.dk-ctrl-bar{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--dk-card);border-bottom:1px solid var(--dk-border);
+  font-size:13px;color:var(--dk-muted)
+}
+.dk-table-wrap{width:100%;overflow-x:auto}
+.dk-table{width:100%;border-collapse:collapse;min-width:860px;color:var(--dk-text);font-size:13px}
+.dk-table th{
+  background:var(--dk-card);color:#cbd5e1;font-weight:700;padding:12px 14px;
+  border-bottom:1px solid var(--dk-border);text-align:center;white-space:nowrap
+}
+.dk-table td{
+  padding:14px 12px;border-bottom:1px solid var(--dk-border);vertical-align:middle;text-align:center
+}
+.dk-table tbody tr:hover{background:rgba(30,41,59,.65)}
+
+/* Timeline 4 จุดตามรูปต้นแบบ */
+.tl-wrap{min-width:340px;max-width:430px;margin:0 auto}
+.tl-steps{display:flex;justify-content:space-between;position:relative;margin-bottom:8px}
+.tl-line-bg{
+  position:absolute;top:6px;left:12%;right:12%;height:2px;background:#334155;z-index:1
+}
+.tl-line-fill{
+  position:absolute;top:6px;left:12%;height:2px;background:#22c55e;z-index:2;transition:width .3s
+}
+.tl-node{position:relative;z-index:3;flex:1;text-align:center}
+.tl-dot{
+  width:12px;height:12px;border-radius:99px;margin:0 auto 4px;
+  background:#475569;border:2px solid var(--dk-bg)
+}
+.tl-node.done .tl-dot{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.6)}
+.tl-node.cur .tl-dot{background:#38bdf8;box-shadow:0 0 8px rgba(56,189,248,.7)}
+.tl-lbl{font-size:11px;font-weight:700;color:#e2e8f0;line-height:1.2}
+.tl-node:not(.done):not(.cur) .tl-lbl{color:#64748b}
+.tl-time{font-size:10px;color:#94a3b8;margin-top:1px}
+.tl-pbar{
+  width:100%;height:18px;background:#334155;border-radius:99px;overflow:hidden;position:relative
+}
+.tl-pfill{
+  height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:99px;transition:width .3s
+}
+.tl-ptxt{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)
+}
+.dk-task-box{
+  display:inline-block;padding:6px 12px;border:1px solid #2563eb;border-radius:8px;
+  color:#60a5fa;font-weight:700;font-size:12px;background:rgba(37,99,235,.12);cursor:pointer
+}
+.dk-task-box:hover{background:rgba(37,99,235,.25)}
+.dk-tag-sub{
+  display:inline-block;margin-top:5px;padding:3px 10px;border:1px solid #2563eb;
+  border-radius:6px;color:#93c5fd;font-size:11px
+}
+
+/* แผงสแกนและลงข้อมูลภายในตู้ (เมื่อกดเข้าตู้ในหน้า Pick list) */
+.scan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:440px){.scan-grid{grid-template-columns:1fr}}
 .meta-box{
   background:#f8fafc;border:1px solid var(--b);border-radius:14px;
   padding:12px 14px;font-size:14px;color:var(--m);margin-bottom:12px;white-space:pre-line
 }
-#qty{height:62px;font-size:30px;font-weight:800;text-align:center;color:var(--ok);background:#fff}
-details{margin-top:8px}
-details summary{color:var(--p);font-weight:700;padding:8px 0;cursor:pointer}
+#qty{height:60px;font-size:28px;font-weight:800;text-align:center;color:var(--ok);background:#fff}
 
-/* รายการในตู้ */
-.cab-row{
-  padding:12px 0;border-top:1px solid var(--b);transition:background .15s
-}
+.cab-row{padding:12px 0;border-top:1px solid var(--b)}
 .cab-row:first-of-type{border-top:0;padding-top:4px}
 .cab-row-main{display:flex;align-items:center;gap:10px}
 .cab-row-click{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer}
@@ -123,15 +217,13 @@ details summary{color:var(--p);font-weight:700;padding:8px 0;cursor:pointer}
   width:30px;height:30px;border-radius:10px;background:var(--p-soft);color:var(--p);
   font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0
 }
-.cab-row-info{flex:1;min-width:0}
+.cab-row-info{flex:1;min-width:0;text-align:left}
 .cab-row-title{font-weight:700;font-size:15px;color:var(--t)}
 .cab-row-sub{font-size:13px;color:var(--m);margin-top:2px}
 .cab-row-right{text-align:right;white-space:nowrap}
 .cab-row-qty{font-weight:800;font-size:19px;color:var(--ok);line-height:1.1}
 .cab-row-unit{font-size:12px;color:var(--m);font-weight:600}
-.edit-hint{font-size:11px;color:var(--p);font-weight:700;margin-top:2px}
 
-/* แผงแก้ไขด่วนในแถว */
 .inline-editor{
   margin-top:10px;padding:12px;border-radius:14px;
   background:#f8fafc;border:1.5px solid var(--p)
@@ -139,40 +231,34 @@ details summary{color:var(--p);font-weight:700;padding:8px 0;cursor:pointer}
 .inline-editor input,.inline-editor select{background:#fff;height:44px;font-size:15px}
 .inline-actions{display:flex;gap:8px;margin-top:10px}
 
-/* หน้า Pick list */
-.pick-progress{
-  background:#f8fafc;border:1px solid var(--b);border-radius:14px;padding:12px;margin-bottom:12px
-}
-.pick-bar-bg{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:8px}
-.pick-bar-fill{height:100%;background:var(--ok);border-radius:99px;transition:width .25s}
 .pick-item{
   display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--b);
   border-radius:14px;margin-bottom:8px;background:#fff;transition:all .15s
 }
 .pick-item.picked{background:#f0fdf4;border-color:#86efac}
 .pick-btn{
-  width:auto;min-width:104px;height:40px;padding:0 12px;font-size:13px;border-radius:10px;
+  width:auto;min-width:100px;height:38px;padding:0 12px;font-size:13px;border-radius:10px;
   background:var(--p-soft);color:var(--p);border:1px solid rgba(2,132,199,.25)
 }
 .pick-item.picked .pick-btn{background:var(--ok);color:#fff;border:0}
 
-/* การ์ดแสดงเป็นตู้ๆ ในหน้าปิดตู้ */
+/* การ์ดหน้าปิดตู้ */
 .cab-card{
   background:var(--c);border:1.5px solid var(--b);border-radius:20px;
-  padding:16px;margin-bottom:12px;box-shadow:var(--shadow);transition:border-color .15s
+  padding:16px;margin-bottom:12px;box-shadow:var(--shadow)
 }
-.cab-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;cursor:pointer}
-.cab-card-foot{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--b)}
+.cab-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cab-card-foot{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--b);flex-wrap:wrap}
 .pill{
-  background:var(--p-soft);color:var(--p);font-weight:800;font-size:13px;
+  background:var(--ok-soft);color:var(--ok);font-weight:800;font-size:13px;
   padding:5px 12px;border-radius:99px;white-space:nowrap
 }
 
 /* =========================================================
-   GOOGLE SHEETS STYLE UI สำหรับหน้าสรุปใบเบิก (Tab 4)
+   GOOGLE SHEETS STYLE UI สำหรับหน้าสรุปใบเบิก (Auto Full-Width)
    ========================================================= */
 .gs-shell{
-  background:#fff;border:1px solid var(--gs-border);border-radius:14px;
+  width:100%;background:#fff;border:1px solid var(--gs-border);border-radius:14px;
   overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06);margin-bottom:14px
 }
 .gs-header{
@@ -196,11 +282,11 @@ details summary{color:var(--p);font-weight:700;padding:8px 0;cursor:pointer}
 .gs-btn.blue{background:#1a73e8;color:#fff;border-color:#1a73e8}
 
 .gs-toolbar{
-  background:#edf2fa;padding:6px 12px;border-bottom:1px solid var(--gs-border);
+  background:#edf2fa;padding:8px 12px;border-bottom:1px solid var(--gs-border);
   display:flex;align-items:center;gap:8px;flex-wrap:wrap
 }
 .gs-toolbar select,.gs-toolbar input{
-  height:32px;font-size:13px;padding:0 10px;border-radius:6px;border:1px solid #c7d0dc;background:#fff
+  height:34px;font-size:13px;padding:0 10px;border-radius:6px;border:1px solid #c7d0dc;background:#fff;width:auto
 }
 .gs-formula-bar{
   display:flex;align-items:center;background:#fff;border-bottom:1px solid var(--gs-border);
@@ -208,20 +294,22 @@ details summary{color:var(--p);font-weight:700;padding:8px 0;cursor:pointer}
 }
 .gs-cell-ref{
   width:64px;text-align:center;font-weight:700;border-right:1px solid var(--gs-border);
-  height:100%;display:flex;align-items:center;justify-content:center;background:#f8f9fa;color:#5f6368
+  height:100%;display:flex;align-items:center;justify-content:center;background:#f8f9fa;color:#5f6368;flex-shrink:0
 }
 .gs-fx{
   padding:0 10px;font-style:italic;font-weight:700;color:#5f6368;border-right:1px solid var(--gs-border);
-  height:100%;display:flex;align-items:center
+  height:100%;display:flex;align-items:center;flex-shrink:0
 }
 .gs-fx-val{padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;color:#202124}
 
-.gs-grid-wrap{width:100%;overflow-x:auto;max-height:420px;background:#fff}
+.gs-grid-wrap{
+  width:100%;overflow-x:auto;max-height:calc(100vh - 340px);min-height:280px;background:#fff
+}
 .gs-table{
-  width:100%;border-collapse:collapse;font-size:13px;color:#202124;min-width:780px
+  width:100%;border-collapse:collapse;font-size:13px;color:#202124;min-width:920px
 }
 .gs-table th,.gs-table td{
-  border:1px solid #e0e0e0;padding:6px 8px;white-space:nowrap;text-align:left
+  border:1px solid #e0e0e0;padding:7px 9px;white-space:nowrap;text-align:left
 }
 .gs-table thead th{
   position:sticky;top:0;z-index:2;background:var(--gs-head);color:#5f6368;
@@ -249,7 +337,7 @@ details summary{color:var(--p);font-weight:700;padding:8px 0;cursor:pointer}
 .gs-badge-st.wait{background:#fef7e0;color:#b06000}
 
 .gs-sheet-tabs{
-  background:#f8f9fa;border-top:1px solid var(--gs-border);padding:6px 12px;
+  background:#f8f9fa;border-top:1px solid var(--gs-border);padding:8px 12px;
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px
 }
 .gs-tab-pill{
@@ -257,27 +345,37 @@ details summary{color:var(--p);font-weight:700;padding:8px 0;cursor:pointer}
   color:var(--gs-green);font-weight:700;padding:4px 12px;border-radius:6px
 }
 
-/* รายการติ๊กเลือกตู้ */
+.check-cab-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px
+}
 .check-cab{
-  display:flex;align-items:center;gap:12px;padding:10px 12px;
-  border:1px solid var(--gs-border);border-radius:10px;margin-bottom:6px;
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border:1px solid var(--gs-border);border-radius:10px;
   background:#fff;cursor:pointer;transition:all .15s
 }
 .check-cab.on{border-color:var(--gs-green);background:var(--gs-green-soft)}
-.check-cab input[type="checkbox"]{width:20px;height:20px;flex-shrink:0;accent-color:var(--gs-green);cursor:pointer}
+.check-cab input[type="checkbox"]{width:18px;height:18px;flex-shrink:0;accent-color:var(--gs-green);cursor:pointer}
+
+@media(max-width:640px){
+  main.full-screen{padding:8px}
+  .gs-shell{border-radius:10px}
+  .gs-grid-wrap{max-height:58vh}
+  .gs-table{font-size:12px}
+  .gs-table th,.gs-table td{padding:5px 7px}
+}
 
 .bar{
-  position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));
-  padding:10px 14px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
-  border-top:1px solid var(--b);display:flex;gap:8px;z-index:8;box-shadow:0 -6px 20px rgba(15,23,42,.08)
+  position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));
+  padding:10px 14px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+  border-top:1px solid var(--b);display:flex;gap:8px;z-index:12;box-shadow:0 -6px 20px rgba(15,23,42,.08)
 }
 .bar button:first-child{flex:2.2}
 .bar button+button{flex:1}
 
 nav{
   position:fixed;left:0;right:0;bottom:0;display:flex;
-  background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
-  border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);z-index:10
+  background:rgba(255,255,255,.97);backdrop-filter:blur(12px);
+  border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);z-index:15
 }
 nav a{flex:1;text-align:center;padding:8px 2px;color:var(--m);font-size:11px;cursor:pointer;user-select:none;white-space:nowrap}
 nav a b{display:block;font-size:19px;line-height:1.2}
@@ -286,43 +384,54 @@ nav a.on{color:var(--p);font-weight:800}
 #toast{
   position:fixed;left:14px;right:14px;top:calc(64px + env(safe-area-inset-top));
   padding:12px 16px;border-radius:14px;color:#fff;background:var(--ok);
-  z-index:50;display:none;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.18)
+  z-index:60;display:none;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.2)
 }
 #toast.e{background:var(--d)}
 
-#cv{position:fixed;inset:0;background:#000;z-index:40;display:none;flex-direction:column}
+/* Modal ยืนยันรหัสผ่าน WT1234 */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(4px);
+  z-index:50;display:flex;align-items:center;justify-content:center;padding:16px
+}
+.modal-box{
+  background:#fff;border-radius:20px;padding:20px;width:100%;max-width:380px;
+  box-shadow:0 20px 40px rgba(0,0,0,.25)
+}
+
+#cv{position:fixed;inset:0;background:#000;z-index:55;display:none;flex-direction:column}
 #reader{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 #reader video{width:100%!important;height:100%!important;object-fit:cover!important}
 .cam-top{
   position:fixed;top:calc(16px + env(safe-area-inset-top));left:16px;right:16px;
   text-align:center;color:#fff;background:rgba(15,23,42,.72);padding:10px 14px;
-  border-radius:14px;font-size:14px;z-index:42;backdrop-filter:blur(6px)
+  border-radius:14px;font-size:14px;z-index:57;backdrop-filter:blur(6px)
 }
 .cam-ctrl{
   position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));
-  display:flex;gap:10px;z-index:42
+  display:flex;gap:10px;z-index:57
 }
 .cam-ctrl button{background:#fff;color:#0f172a;flex:1;height:52px}
 .cam-ctrl button.sw{background:rgba(255,255,255,.22);color:#fff;border:1px solid #fff}
 
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hide{display:none!important}
 .empty{text-align:center;color:var(--m);padding:28px 12px}
 </style></head><body>
 
 <header>
-  <span class="hd-title"><span class="hd-dot"></span>บันทึกใบเบิกสินค้า</span>
+  <span class="hd-title"><span class="hd-dot"></span>บันทึกใบเบิกสินค้า (Rec NP)</span>
   <span class="badge" id="syncSt">กำลังเชื่อมต่อ...</span>
 </header>
 <div id="toast"></div>
 
-<main>
-  <!-- หน้า 1: สร้างตู้และยืนยันเปิดตู้ เพื่อใช้ Pick ในหน้า Pick list -->
+<main id="mainWrap">
+  <!-- =========================================================
+       หน้า 1: หน้าแรก (เฉพาะเปิดตู้เท่านั้น ไม่เกี่ยวกับการกรอกข้อมูล)
+       ========================================================= -->
   <section id="t1">
-    <div class="card" id="openScreen">
-      <div class="step-tag">ขั้นตอนที่ 1 · สร้างตู้ใบเบิก</div>
-      <div class="ttl" style="margin:8px 0 4px">สร้างตู้ใหม่เพื่อนำไป Pick ในหน้า Pick list</div>
-      <div class="mt">กรอกข้อมูลตู้ให้ครบ แล้วกดยืนยันเปิดตู้ ระบบจะสร้างตู้เก็บไว้ให้เลือก Pick ต่อได้ทันที</div>
+    <div class="card">
+      <div class="step-tag">ขั้นตอนที่ 1 · เปิดตู้ใบเบิกใหม่</div>
+      <div class="ttl" style="margin:10px 0 4px">เปิดตู้ใบเบิกสินค้า</div>
+      <div class="mt">ระบุเลขที่ใบเบิก คลังสินค้า และผู้เบิก เพื่อเปิดตู้เข้าสู่ระบบงาน (สถานะ <b>Open</b>) แล้วไปสแกนลงข้อมูลที่หน้า <b>Pick list</b></div>
 
       <div class="row2 f">
         <div>
@@ -350,33 +459,113 @@ nav a.on{color:var(--p);font-weight:800}
         </div>
       </div>
 
-      <button class="ok big" id="openCab" style="margin-top:8px">✅ ยืนยันเปิดตู้ (สร้างตู้ไว้ Pick)</button>
+      <button class="ok big" id="openCab" style="margin-top:12px">✅ ยืนยันเปิดตู้ (สร้างงาน Open)</button>
+      <button class="btn g" style="margin-top:10px" onclick="tab(2)">📦 ไปหน้า Pick list เพื่อดูรายการตู้ทั้งหมด →</button>
     </div>
+  </section>
 
-    <div id="insideScreen" class="hide">
-      <div class="cabinet-bar">
-        <div class="cab-top">
-          <div>
-            <div style="font-size:12px;opacity:.95">✅ ยืนยันเปิดตู้แล้ว · พร้อมสำหรับหน้า Pick list</div>
-            <div class="cab-no" id="cabTitle">-</div>
-            <div class="cab-sub" id="cabReq">-</div>
-          </div>
-          <div class="cab-stat">
-            <b id="cabCount">0</b>
-            <span>รายการในตู้</span>
+  <!-- =========================================================
+       หน้า 2: หน้า Pick list (หน้ารวมกิจกรรมตู้ทั้งหมด Open / On Process / Done)
+       ========================================================= -->
+  <section id="t2" class="hide">
+    <!-- มุมมองที่ 1: ตารางรวมกิจกรรมตู้ทั้งหมด (สไตล์ตามรูปที่แนบ) -->
+    <div id="pickBoardView">
+      <div class="dk-board">
+        <div class="dk-topbar">
+          <div class="dk-brand">Pick list &gt; <span class="sub">กิจกรรมตู้ใบเบิกทั้งหมด</span></div>
+          <div class="dk-top-actions">
+            <button class="dk-btn green" onclick="tab(1)">➕ เปิดตู้ใหม่</button>
           </div>
         </div>
-        <div class="cab-btns">
-          <button class="s ok" style="flex:1.2" onclick="goPickCurrentCabinet()">📦 เปิดหน้า Pick list ตู้นี้ →</button>
-          <button class="s" style="background:rgba(255,255,255,.22);color:#fff;flex:1" id="backOpen">➕ สร้างตู้ใหม่</button>
-          <button class="s warn" style="flex:.9" id="closeCab">🔒 ไปหน้าปิดตู้</button>
+
+        <!-- แถบแบ่งสถานะ Open / On Process / Done -->
+        <div class="dk-tab-strip">
+          <div class="dk-tab on" data-st="ALL" onclick="setPickFilter('ALL')">ทั้งหมด <span class="dk-pill-cnt" id="cntAll">0</span></div>
+          <div class="dk-tab" data-st="Open" onclick="setPickFilter('Open')">Open <span class="dk-pill-cnt" id="cntOpen">0</span></div>
+          <div class="dk-tab" data-st="On Process" onclick="setPickFilter('On Process')">On Process <span class="dk-pill-cnt" id="cntProc">0</span></div>
+          <div class="dk-tab" data-st="Done" onclick="setPickFilter('Done')">Done <span class="dk-pill-cnt" id="cntDone">0</span></div>
+        </div>
+
+        <!-- แถบค้นหาและตัวกรองตามรูป -->
+        <div class="dk-filters">
+          <div class="dk-date-row">
+            <label>Order Date</label>
+            <input type="date" id="pkDateStart" class="dk-input">
+            <span style="color:#94a3b8">-</span>
+            <input type="date" id="pkDateEnd" class="dk-input">
+            <button class="dk-btn search" onclick="renderPickBoard()">Search</button>
+            <button class="dk-btn reset" onclick="resetPickFilter()">Reset</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            <button class="dk-btn amber" onclick="tab(4)">Export Summary</button>
+            <button class="dk-btn green" onclick="setPickFilter('Done')">Done Check</button>
+            <button class="dk-btn blue" onclick="setPickFilter('On Process')">On Process</button>
+          </div>
+        </div>
+
+        <div class="dk-ctrl-bar">
+          <div>
+            Show
+            <select id="pkPageSize" class="dk-input" style="min-width:64px;height:32px!important" onchange="renderPickBoard()">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="999">All</option>
+            </select>
+            entries
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span>Search:</span>
+            <input id="pkSearch" class="dk-input" style="min-width:190px;height:34px!important" placeholder="เลขที่ตู้ / คลัง / ผู้เบิก" oninput="renderPickBoard()">
+          </div>
+        </div>
+
+        <div class="dk-table-wrap">
+          <table class="dk-table">
+            <thead>
+              <tr>
+                <th style="width:130px">Actions</th>
+                <th style="min-width:360px">Status ↕</th>
+                <th style="width:120px">Date ▲</th>
+                <th style="width:150px">Detail ↕</th>
+                <th style="width:180px">Task ↕</th>
+              </tr>
+            </thead>
+            <tbody id="pkTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- มุมมองที่ 2: เข้าไปลงข้อมูล / สแกน QR / Pick รายการภายในตู้ที่เลือก -->
+    <div id="pickWorkspaceView" class="hide">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+        <button class="btn g s" style="margin:0" onclick="closePickWorkspace()">← กลับหน้ารวม Pick list</button>
+        <div style="display:flex;gap:6px">
+          <button class="s ok" onclick="markAllPickedInWorkspace()">✓ Pick ครบทั้งหมด</button>
+          <button class="s warn" id="btnCloseFromWorkspace" onclick="closeCabinetFromWorkspace()">🔒 ปิดตู้นี้</button>
         </div>
       </div>
 
-      <div class="card" id="scanBox">
-        <div class="sec-hd" style="margin-bottom:10px">
-          <span class="step-tag">เพิ่มรายการลงตู้ (ไม่บังคับ หากสร้างตู้ไว้ Pick ก่อน)</span>
-          <span style="font-size:12px;color:var(--m)">ห้ามยิง QR ซ้ำในตู้เดิม</span>
+      <div class="card" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:12px;color:#38bdf8;font-weight:700" id="wsStatusBadge">สถานะ: Open</div>
+            <div class="ttl" id="wsCabTitle" style="font-size:22px;margin-top:2px">-</div>
+            <div style="font-size:13px;color:#cbd5e1;margin-top:2px" id="wsCabSub">-</div>
+          </div>
+          <div style="text-align:right;background:rgba(255,255,255,.1);padding:8px 14px;border-radius:12px">
+            <b style="font-size:22px;display:block;line-height:1.1" id="wsCabStat">0 / 0</b>
+            <span style="font-size:11px;color:#cbd5e1">Pick แล้ว / ทั้งหมด</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- กล่องสแกน QR และลงข้อมูลสินค้า (ย้ายมาจากหน้าแรกมาไว้ที่นี่) -->
+      <div class="card" id="wsScanBox">
+        <div class="sec-hd">
+          <span class="step-tag">ลงข้อมูลสินค้าเข้าตู้ (สแกน QR Code)</span>
+          <span style="font-size:12px;color:var(--m)">ห้ามยิง LPN ซ้ำในตู้เดิม</span>
         </div>
         <div class="scan-grid">
           <button class="big" id="cam">📷 สแกนกล้องสด</button>
@@ -388,7 +577,7 @@ nav a.on{color:var(--p);font-weight:800}
       </div>
 
       <div id="item" class="card hide">
-        <div class="step-tag ok" style="margin-bottom:8px">ข้อมูลจาก QR พร้อมเพิ่มลงตู้</div>
+        <div class="step-tag ok" style="margin-bottom:8px">ข้อมูลจาก QR พร้อมบันทึกลงตู้</div>
         <div class="ttl" id="dsc"></div>
         <div class="meta-box" id="meta"></div>
         <div class="f">
@@ -412,61 +601,37 @@ nav a.on{color:var(--p);font-weight:800}
         </details>
       </div>
 
-      <div class="card" id="cabItemsBox">
-        <div class="sec-hd">
-          <span class="step-tag ok">รายการในตู้นี้</span>
-          <span style="font-size:12px;color:var(--m)">แตะเพื่อแก้ หรือกดปุ่มลบ</span>
-        </div>
-        <div id="cabItemsList"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- หน้า 2: หน้า Pick list -->
-  <section id="t2" class="hide">
-    <div class="card">
-      <div class="sec-hd">
-        <span class="step-tag ok">📦 หน้า Pick list (เลือกตู้ที่เปิดไว้เพื่อ Pick)</span>
-        <button class="xs ok" id="btnPickAll" onclick="markAllPicked()">✓ ติ๊กเบิกครบทั้งหมด</button>
-      </div>
-      <div class="f" style="margin-bottom:12px">
-        <label>เลือกตู้ใบเบิกที่เปิดไว้</label>
-        <select id="pickCabSelect" onchange="selectedPickCabKey=this.value;renderPickPage()"></select>
-      </div>
-      <div class="pick-progress">
-        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700">
-          <span id="pickCabLabel">ความคืบหน้าการ Pick สินค้า</span>
-          <span id="pickStatText" style="color:var(--ok)">0 / 0 รายการ</span>
-        </div>
-        <div class="pick-bar-bg">
-          <div class="pick-bar-fill" id="pickBarFill" style="width:0%"></div>
-        </div>
-      </div>
-      <div id="pickItemsList"></div>
-      <div class="row2" style="margin-top:12px">
-        <button class="btn g" onclick="tab(1)">➕ สร้าง/เปิดตู้อื่น</button>
-        <button class="btn ok" onclick="tab(3)">🔒 ไปหน้าปิดตู้ →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- หน้า 3: หน้าปิดตู้ -->
-  <section id="t3" class="hide">
-    <div id="cabGridView"></div>
-    <div id="cabDetailView" class="hide">
-      <button class="btn g" id="backToCabs" style="margin:0 0 12px">← กลับไปหน้ารวมตู้ทั้งหมด</button>
-      <div class="card" id="cabDetailHeader"></div>
       <div class="card">
         <div class="sec-hd">
-          <span class="step-tag ok">รายการสินค้าภายในตู้นี้</span>
-          <span style="font-size:12px;color:var(--m)">แตะแถวเพื่อแก้ หรือกด 🗑 ลบ</span>
+          <span class="step-tag ok">รายการสินค้าในตู้นี้ (กด Pick / แตะเพื่อแก้ไข)</span>
+          <span style="font-size:12px;color:var(--m)" id="wsItemCountLbl">0 รายการ</span>
         </div>
-        <div id="cabDetailList"></div>
+        <div id="wsItemsList"></div>
       </div>
     </div>
   </section>
 
-  <!-- หน้า 4: หน้าสรุปใบเบิก (สไตล์ Google Sheets) -->
+  <!-- =========================================================
+       หน้า 3: หน้าปิดตู้ (แสดงตู้ที่ปิดไปแล้ว + แก้ไขได้เมื่อใส่รหัส WT1234)
+       ========================================================= -->
+  <section id="t3" class="hide">
+    <div id="closedGridView"></div>
+    <div id="closedDetailView" class="hide">
+      <button class="btn g" onclick="backToClosedList()" style="margin:0 0 12px">← กลับหน้ารวมตู้ที่ปิดแล้ว</button>
+      <div class="card" id="closedDetailHeader"></div>
+      <div class="card">
+        <div class="sec-hd">
+          <span class="step-tag ok">🔓 ปลดล็อกแก้ไขรายการในตู้ที่ปิดแล้ว</span>
+          <span style="font-size:12px;color:var(--m)">แตะแถวเพื่อแก้จำนวน/หน่วย/หมายเหตุ</span>
+        </div>
+        <div id="closedDetailList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       หน้า 4: หน้าสรุปใบเบิก (ปรับ Layout อัตโนมัติ เต็มจอทั้งเว็บและมือถือ)
+       ========================================================= -->
   <section id="t4" class="hide">
     <div class="card" style="padding:14px">
       <div class="sec-hd" style="margin-bottom:8px">
@@ -477,7 +642,7 @@ nav a.on{color:var(--p);font-weight:800}
         </div>
       </div>
       <div class="mt" id="selCabSummary" style="margin-bottom:8px">เลือกตู้ที่ต้องการสร้างใบเบิก</div>
-      <div id="cabCheckList"></div>
+      <div class="check-cab-grid" id="cabCheckList"></div>
     </div>
 
     <div class="gs-shell">
@@ -486,7 +651,7 @@ nav a.on{color:var(--p);font-weight:800}
           <div class="gs-icon">⊞</div>
           <div>
             <div class="gs-doc-title">สรุปใบเบิกสินค้า_Rec_NP.xlsx</div>
-            <div class="gs-doc-sub" id="gsSubtitle">Google Sheets · พร้อมส่งออก PDF และ Excel</div>
+            <div class="gs-doc-sub" id="gsSubtitle">Google Sheets · เต็มจออัตโนมัติ พร้อมส่งออก PDF และ Excel</div>
           </div>
         </div>
         <div class="gs-actions">
@@ -505,7 +670,7 @@ nav a.on{color:var(--p);font-weight:800}
           <option value="WH4">WH4</option>
         </select>
         <input id="gsSearch" placeholder="🔍 ค้นหา เลขที่ / LPN / ชื่อสินค้า..." oninput="renderSheetGrid()" style="flex:1;min-width:160px">
-        <select id="xlsMode" style="width:auto">
+        <select id="xlsMode">
           <option value="all">Excel: ทั้งหมด</option>
           <option value="date">Excel: ตามช่วงวันที่</option>
         </select>
@@ -558,13 +723,30 @@ nav a.on{color:var(--p);font-weight:800}
   </section>
 </main>
 
+<!-- แถบบันทึกรายการสแกน (แสดงเฉพาะตอนอยู่ในหน้า Pick list > Workspace) -->
 <div class="bar hide" id="bar">
-  <button class="ok" id="save">➕ เพิ่มรายการเพื่อสแกนต่อ</button>
+  <button class="ok" id="save">➕ บันทึกรายการลงตู้</button>
   <button class="x" id="clr">ยกเลิก</button>
 </div>
 
+<!-- Modal ใส่รหัสผ่าน WT1234 สำหรับแก้ไขตู้ที่ปิดแล้ว -->
+<div id="pwdModal" class="modal-bg hide">
+  <div class="modal-box">
+    <div class="step-tag err" style="margin-bottom:8px">🔒 ตู้นี้ถูกปิดแล้ว</div>
+    <div class="ttl">ยืนยันรหัสผ่านเพื่อแก้ไข</div>
+    <div class="mt">กรุณากรอกรหัสผ่านสำหรับปลดล็อกแก้ไขข้อมูลตู้ที่ปิดไปแล้ว</div>
+    <div class="f">
+      <input type="password" id="pwdInput" placeholder="กรอกรหัสผ่าน..." autocomplete="off">
+    </div>
+    <div class="row2" style="margin-top:14px">
+      <button class="g" onclick="closePwdModal()">ยกเลิก</button>
+      <button class="ok" onclick="submitPwdModal()">ปลดล็อกแก้ไข</button>
+    </div>
+  </div>
+</div>
+
 <nav>
-  <a data-t="1" class="on"><b>🗄️</b>สร้างตู้</a>
+  <a data-t="1" class="on"><b>🚪</b>เปิดตู้</a>
   <a data-t="2"><b>📦</b><span id="pickCnt">Pick list (0)</span></a>
   <a data-t="3"><b>🔒</b><span id="cnt">ปิดตู้ (0)</span></a>
   <a data-t="4"><b>📊</b>สรุปใบเบิก</a>
@@ -581,20 +763,25 @@ nav a.on{color:var(--p);font-weight:800}
 
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbyIX7_gAc4eeWMAlCcTq53rgsulnQTKgmRXnC9ZYEJC_vk-E9llJ9BUdegbFRGjlEuC/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwpQCQOIPOrJ2Gqi3zy-1I8XPA8u5JJj6L0LtbA4cEBcsTJdnZOtcZ08t-Bhcrev-TN/exec';
+const EDIT_CLOSED_PASS = 'WT1234';
 
 const REQ = ['NP-Fac1','NP-Fac2','NP-Fac3','QA-Fac1','QA-Fac2','QA-Fac3','PQC-Fac1','PQC-Fac2','PQC-Fac3'];
-const F = ['orderNo','lpn','code','line','desc','ms','mfg','exp','qty','unit','note'];
+const F = ['lpn','code','line','desc','ms','mfg','exp','qty','unit','note'];
 const $ = s => document.querySelector(s);
 const dmy = i => i ? i.split('-').reverse().join('/') : '';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const jsStr = s => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
 let M = {}, R = [], editId = null, inlineEditId = null, busy = false, tt;
-let cabinetOpen = false;
-let openedCabinets = []; // เก็บตู้ที่ยืนยันเปิดตู้ไว้สำหรับหน้า Pick list
-let selectedCabKey = null;
-let selectedPickCabKey = null;
+let openedCabinets = [];   // ตู้ที่เปิดไว้ [{key, orderNo, req, wh, openedAt, openedTime}]
+let closedCabMap = {};     // เก็บเวลาปิดตู้ { [key]: { closedAt, closedTime } }
+let unlockedClosedKeys = new Set(); // ตู้ที่ปลดล็อกด้วยรหัส WT1234 แล้วในเซสชันนี้
+
+let pickStatusFilter = 'ALL';
+let activeWorkspaceKey = null; // ตู้ที่กำลังเปิดเข้าไปลงข้อมูลในหน้า Pick list
+let selectedClosedKey = null;  // ตู้ที่กำลังแก้ไขในหน้า ปิดตู้
+let pendingUnlockKey = null;
 let checkedCabs = new Set();
 let html5Qr = null, cameras = [], camIdx = 0, scanning = false;
 
@@ -602,6 +789,11 @@ const todayStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).t
 $('#xlsStart').value = todayStr;
 $('#xlsEnd').value = todayStr;
 $('#xlsMode').onchange = () => $('#xlsDateBox').classList.toggle('hide', $('#xlsMode').value !== 'date');
+
+function nowTimeStr() {
+  const d = new Date();
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
 
 function toast(t, e) {
   const o = $('#toast');
@@ -612,33 +804,24 @@ function toast(t, e) {
   tt = setTimeout(() => o.style.display = 'none', e ? 4000 : 2200);
 }
 
-function saveOpenedCabs_() {
-  try { localStorage.setItem('np_opened_cabs', JSON.stringify(openedCabinets)); } catch (e) {}
-}
-
-function loadOpenedCabs_() {
+function saveLocalState_() {
   try {
-    const raw = localStorage.getItem('np_opened_cabs');
-    const arr = raw ? JSON.parse(raw) : [];
-    if (Array.isArray(arr)) openedCabinets = arr;
+    localStorage.setItem('np_opened_cabs_v2', JSON.stringify(openedCabinets));
+    localStorage.setItem('np_closed_cabs_v2', JSON.stringify(closedCabMap));
   } catch (e) {}
 }
-loadOpenedCabs_();
+function loadLocalState_() {
+  try {
+    const o = JSON.parse(localStorage.getItem('np_opened_cabs_v2') || '[]');
+    if (Array.isArray(o)) openedCabinets = o;
+    const c = JSON.parse(localStorage.getItem('np_closed_cabs_v2') || '{}');
+    if (c && typeof c === 'object') closedCabMap = c;
+  } catch (e) {}
+}
+loadLocalState_();
 
-function registerOpenedCabinet(orderNo, reqVal, whVal) {
-  const key = getCabKey(orderNo, reqVal, whVal);
-  if (!openedCabinets.some(c => c.key === key)) {
-    openedCabinets.unshift({
-      key,
-      orderNo: orderNo || '-',
-      req: reqVal || '-',
-      wh: whVal || 'WH1',
-      openedAt: new Date().toISOString().slice(0, 10)
-    });
-    saveOpenedCabs_();
-  }
-  selectedPickCabKey = key;
-  checkedCabs.add(key);
+function getCabKey(orderNo, reqVal, whVal) {
+  return `${orderNo || '-'}|${reqVal || '-'}|${whVal || 'WH1'}`;
 }
 
 function tab(n) {
@@ -646,12 +829,18 @@ function tab(n) {
     $('#t' + i).classList.toggle('hide', i != n);
     document.querySelector(`nav a[data-t="${i}"]`).classList.toggle('on', i == n);
   });
-  if (n == 2) renderPickPage();
+  // ปรับ Layout เต็มจออัตโนมัติสำหรับหน้าสรุปใบเบิก (4) และหน้า Pick list (2)
+  $('#mainWrap').classList.toggle('full-screen', n == 4 || n == 2);
+
+  if (n == 2) {
+    renderPickBoard();
+    if (activeWorkspaceKey) renderPickWorkspace();
+  }
   if (n == 3) {
-    selectedCabKey = null;
-    $('#cabGridView').classList.remove('hide');
-    $('#cabDetailView').classList.add('hide');
-    renderCabs();
+    selectedClosedKey = null;
+    $('#closedGridView').classList.remove('hide');
+    $('#closedDetailView').classList.add('hide');
+    renderClosedPage();
   }
   if (n == 4) {
     renderExportChecklist();
@@ -661,20 +850,13 @@ function tab(n) {
   scrollTo(0, 0);
 }
 document.querySelectorAll('nav a').forEach(a => a.onclick = () => tab(a.dataset.t));
-const bar = () => $('#bar').classList.toggle('hide', $('#item').classList.contains('hide') || !$('#t1').offsetParent);
+const bar = () => {
+  const showBar = !$('#item').classList.contains('hide') && !$('#t2').classList.contains('hide') && !$('#pickWorkspaceView').classList.contains('hide');
+  $('#bar').classList.toggle('hide', !showBar);
+};
 
 $('#req').innerHTML = REQ.concat('อื่นๆ (ระบุเอง)').map((r, i) => `<option value="${i < 9 ? r : 'อื่นๆ'}">${r}</option>`).join('');
 $('#req').onchange = () => $('#othw').classList.toggle('hide', $('#req').value !== 'อื่นๆ');
-
-try {
-  const savedNo = localStorage.getItem('np_no') || '';
-  const savedReq = localStorage.getItem('np_req') || '';
-  const savedWh = localStorage.getItem('np_wh') || 'WH1';
-  if (savedNo) $('#orderNo').value = savedNo;
-  if (savedReq) $('#req').value = savedReq;
-  if (savedWh) $('#wh').value = savedWh;
-  $('#req').onchange();
-} catch (e) {}
 
 function getCurrentReq() {
   return $('#req').value === 'อื่นๆ' ? $('#oth').value.trim() : $('#req').value;
@@ -682,67 +864,312 @@ function getCurrentReq() {
 function getCurrentWh() {
   return $('#wh').value || 'WH1';
 }
-function getCabKey(orderNo, reqVal, whVal) {
-  return `${orderNo || '-'}|${reqVal || '-'}|${whVal || 'WH1'}`;
+
+/* =========================================================
+   รวมข้อมูลตู้ทั้งหมดและจำแนกสถานะ Open / On Process / Done / Closed
+   ========================================================= */
+function getAllCabinets() {
+  const map = new Map();
+
+  openedCabinets.forEach(c => {
+    map.set(c.key, {
+      key: c.key,
+      orderNo: c.orderNo,
+      req: c.req,
+      wh: c.wh,
+      date: c.openedAt || todayStr,
+      openedTime: c.openedTime || '',
+      items: []
+    });
+  });
+
+  R.forEach(r => {
+    const whVal = r.wh || 'WH1';
+    const key = getCabKey(r.orderNo, r.req, whVal);
+    if (!map.has(key)) {
+      map.set(key, {
+        key,
+        orderNo: r.orderNo || '-',
+        req: r.req || '-',
+        wh: whVal,
+        date: r.date || todayStr,
+        openedTime: r.ts ? r.ts.slice(11, 16) : '',
+        items: []
+      });
+    }
+    const cab = map.get(key);
+    cab.items.push(r);
+    if (!cab.date && r.date) cab.date = r.date;
+  });
+
+  return Array.from(map.values()).map(cab => {
+    const total = cab.items.length;
+    const pickedCount = cab.items.filter(x => x.picked === 'เบิกแล้ว').length;
+    const isClosed = Boolean(closedCabMap[cab.key]) || (total > 0 && cab.items.every(x => x.closed === 'ปิดตู้แล้ว'));
+
+    // คำนวณสถานะตามเงื่อนไข:
+    // - Open: เปิดตู้แล้ว ยังไม่มีรายการหรือยังไม่ได้เริ่ม Pick
+    // - On Process: มีรายการสินค้าและกำลังดำเนินการ Pick (ยังไม่ครบ 100%)
+    // - Done: Pick ครบ 100% หรือปิดตู้เรียบร้อยแล้ว
+    let stage = 'Open';
+    let pct = 0;
+    if (isClosed) {
+      stage = 'Done';
+      pct = 100;
+    } else if (total === 0) {
+      stage = 'Open';
+      pct = 15;
+    } else if (pickedCount === total) {
+      stage = 'Done';
+      pct = 100;
+    } else if (pickedCount > 0 || total > 0) {
+      stage = 'On Process';
+      pct = Math.max(35, Math.round((pickedCount / total) * 100));
+    }
+
+    const firstTs = cab.items.map(x => x.ts).filter(Boolean).sort()[0] || '';
+    const lastTs = cab.items.map(x => x.ts).filter(Boolean).sort().pop() || '';
+    const closedInfo = closedCabMap[cab.key] || {};
+
+    return {
+      ...cab,
+      total,
+      pickedCount,
+      isClosed,
+      stage,
+      pct,
+      startedTime: cab.openedTime || (firstTs ? firstTs.slice(11, 16) : '--:--'),
+      finishedTime: (pickedCount === total && total > 0) ? (lastTs ? lastTs.slice(11, 16) : nowTimeStr()) : '',
+      closedTime: closedInfo.closedTime || (isClosed ? (lastTs ? lastTs.slice(11, 16) : '--:--') : '')
+    };
+  });
 }
-function getCabinetItems() {
+
+/* =========================================================
+   หน้า 1: เปิดตู้เท่านั้น
+   ========================================================= */
+$('#openCab').onclick = () => {
   const no = $('#orderNo').value.trim();
   const reqVal = getCurrentReq();
   const whVal = getCurrentWh();
-  return R.filter(r => r.orderNo === no && r.req === reqVal && (r.wh || 'WH1') === whVal);
-}
+  if (!no) { $('#orderNo').focus(); return toast('กรุณากรอกเลขที่ใบเบิกก่อนเปิดตู้', 1); }
+  if (!whVal) { $('#wh').focus(); return toast('กรุณาเลือกคลังสินค้า (WH)', 1); }
+  if (!reqVal) { $('#oth').focus(); return toast('กรุณาระบุผู้เบิก', 1); }
 
-function goPickCurrentCabinet() {
-  const no = $('#orderNo').value.trim();
-  const reqVal = getCurrentReq();
-  const whVal = getCurrentWh();
-  selectedPickCabKey = getCabKey(no, reqVal, whVal);
-  tab(2);
-}
-
-function renderCabinetRowsHtml(items) {
-  if (!items.length) {
-    return '<div class="empty" style="padding:18px 0">ตู้พร้อมสำหรับ Pick แล้ว — สามารถสแกนเพิ่มรายการหรือไปหน้า Pick list ได้เลย</div>';
+  const key = getCabKey(no, reqVal, whVal);
+  if (closedCabMap[key]) {
+    return toast(`ตู้เลขที่ ${no} [${whVal}] ถูกปิดไปแล้ว กรุณาใช้เลขที่อื่น`, 1);
   }
-  return items.map((r, idx) => {
+
+  if (!openedCabinets.some(c => c.key === key)) {
+    openedCabinets.unshift({
+      key,
+      orderNo: no,
+      req: reqVal,
+      wh: whVal,
+      openedAt: todayStr,
+      openedTime: nowTimeStr()
+    });
+    saveLocalState_();
+  }
+  checkedCabs.add(key);
+
+  // เคลียร์ช่องเลขที่ใบเบิกให้พร้อมเปิดตู้ถัดไป และพาไปหน้า Pick list
+  $('#orderNo').value = '';
+  toast(`✅ เปิดตู้ ${no} [${whVal}] (${reqVal}) เรียบร้อย — สถานะ Open`);
+  updateNavBadges();
+  tab(2);
+};
+
+/* =========================================================
+   หน้า 2: Pick list (ตารางกิจกรรมตู้ทั้งหมด + เข้าไปลงข้อมูล)
+   ========================================================= */
+function setPickFilter(st) {
+  pickStatusFilter = st;
+  document.querySelectorAll('.dk-tab').forEach(el => {
+    el.classList.toggle('on', el.dataset.st === st);
+  });
+  renderPickBoard();
+}
+
+function resetPickFilter() {
+  $('#pkDateStart').value = '';
+  $('#pkDateEnd').value = '';
+  $('#pkSearch').value = '';
+  setPickFilter('ALL');
+}
+
+function renderPickBoard() {
+  const all = getAllCabinets();
+  const openList = all.filter(c => c.stage === 'Open');
+  const procList = all.filter(c => c.stage === 'On Process');
+  const doneList = all.filter(c => c.stage === 'Done');
+
+  $('#cntAll').textContent = all.length;
+  $('#cntOpen').textContent = openList.length;
+  $('#cntProc').textContent = procList.length;
+  $('#cntDone').textContent = doneList.length;
+
+  const dStart = $('#pkDateStart').value;
+  const dEnd = $('#pkDateEnd').value;
+  const q = ($('#pkSearch').value || '').trim().toLowerCase();
+  const limit = Number($('#pkPageSize').value || 10);
+
+  const filtered = all.filter(c => {
+    if (pickStatusFilter !== 'ALL' && c.stage !== pickStatusFilter) return false;
+    if (dStart && c.date && c.date < dStart) return false;
+    if (dEnd && c.date && c.date > dEnd) return false;
+    if (q) {
+      const hay = `${c.orderNo} ${c.wh} ${c.req} ${c.stage}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).slice(0, limit);
+
+  if (!filtered.length) {
+    $('#pkTableBody').innerHTML = `<tr><td colspan="5" style="padding:32px;color:#94a3b8">ไม่พบรายการตู้ในหมวดนี้ — กด "เปิดตู้ใหม่" เพื่อเริ่มต้น</td></tr>`;
+    return;
+  }
+
+  $('#pkTableBody').innerHTML = filtered.map(c => {
+    const s1Done = true;
+    const s2Done = c.total > 0;
+    const s3Done = c.pickedCount === c.total && c.total > 0;
+    const s4Done = c.isClosed;
+    const fillW = s4Done ? '76%' : (s3Done ? '52%' : (s2Done ? '26%' : '0%'));
+
+    return `
+      <tr>
+        <td>
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:center">
+            <button class="dk-btn green" style="width:112px;justify-content:center" onclick="openPickWorkspace('${jsStr(c.key)}')">
+              ${c.isClosed ? 'ดูรายการ' : 'ลงข้อมูล / Pick'}
+            </button>
+            ${!c.isClosed ? `
+              <button class="dk-btn blue" style="width:112px;justify-content:center" onclick="quickCloseCabinet('${jsStr(c.key)}')">
+                🔒 ปิดตู้
+              </button>` : `
+              <button class="dk-btn slate" style="width:112px;justify-content:center" onclick="tab(3)">
+                ปิดตู้แล้ว
+              </button>`}
+          </div>
+        </td>
+        <td>
+          <div class="tl-wrap">
+            <div class="tl-steps">
+              <div class="tl-line-bg"></div>
+              <div class="tl-line-fill" style="width:${fillW}"></div>
+              <div class="tl-node ${s1Done ? 'done' : ''}">
+                <div class="tl-dot"></div>
+                <div class="tl-lbl">Open</div>
+                <div class="tl-time">${esc(c.startedTime)}</div>
+              </div>
+              <div class="tl-node ${s2Done ? 'done' : 'cur'}">
+                <div class="tl-dot"></div>
+                <div class="tl-lbl">On Process</div>
+                <div class="tl-time">${s2Done ? c.total + ' รายการ' : 'รอลงข้อมูล'}</div>
+              </div>
+              <div class="tl-node ${s3Done ? 'done' : ''}">
+                <div class="tl-dot"></div>
+                <div class="tl-lbl">Pick Done</div>
+                <div class="tl-time">${esc(c.finishedTime || '-')}</div>
+              </div>
+              <div class="tl-node ${s4Done ? 'done' : ''}">
+                <div class="tl-dot"></div>
+                <div class="tl-lbl">Closed</div>
+                <div class="tl-time">${esc(c.closedTime || '-')}</div>
+              </div>
+            </div>
+            <div class="tl-pbar">
+              <div class="tl-pfill" style="width:${c.pct}%"></div>
+              <div class="tl-ptxt">${c.pct}% (${c.stage})</div>
+            </div>
+          </div>
+        </td>
+        <td style="font-weight:700;color:#e2e8f0">${esc(c.date || '-')}</td>
+        <td>
+          <div style="font-weight:800;font-size:15px;color:#38bdf8">${esc(c.wh)}</div>
+          <div style="font-weight:700;margin:2px 0">${c.pickedCount} / ${c.total}</div>
+          <div style="font-size:12px;color:#94a3b8">User : ${esc(c.req)}</div>
+        </td>
+        <td>
+          <div class="dk-task-box" onclick="openPickWorkspace('${jsStr(c.key)}')">${esc(c.orderNo)}</div><br>
+          <span class="dk-tag-sub">${esc(c.stage)}</span>
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+function openPickWorkspace(key) {
+  const cab = getAllCabinets().find(c => c.key === key);
+  if (!cab) return;
+  if (cab.isClosed) {
+    toast('ตู้นี้ปิดไปแล้ว หากต้องการแก้ไขให้ไปที่หน้า "ปิดตู้" และใส่รหัส WT1234', 1);
+    tab(3);
+    return;
+  }
+  activeWorkspaceKey = key;
+  inlineEditId = null;
+  $('#item').classList.add('hide');
+  $('#pickBoardView').classList.add('hide');
+  $('#pickWorkspaceView').classList.remove('hide');
+  renderPickWorkspace();
+  bar();
+  scrollTo(0, 0);
+}
+
+function closePickWorkspace() {
+  activeWorkspaceKey = null;
+  inlineEditId = null;
+  $('#item').classList.add('hide');
+  $('#pickWorkspaceView').classList.add('hide');
+  $('#pickBoardView').classList.remove('hide');
+  bar();
+  renderPickBoard();
+}
+
+function renderPickWorkspace() {
+  const cab = getAllCabinets().find(c => c.key === activeWorkspaceKey);
+  if (!cab) return closePickWorkspace();
+
+  $('#wsStatusBadge').textContent = `สถานะปัจจุบัน: ${cab.stage} (${cab.pct}%)`;
+  $('#wsCabTitle').textContent = `ตู้เลขที่ ${cab.orderNo} (${cab.wh})`;
+  $('#wsCabSub').textContent = `ผู้เบิก: ${cab.req} · วันที่ ${dmy(cab.date)}`;
+  $('#wsCabStat').textContent = `${cab.pickedCount} / ${cab.total}`;
+  $('#wsItemCountLbl').textContent = `${cab.total} รายการ`;
+
+  if (!cab.items.length) {
+    $('#wsItemsList').innerHTML = '<div class="empty">ยังไม่มีรายการสินค้าในตู้นี้<br>สแกน QR Code ด้านบนเพื่อลงข้อมูลสินค้า</div>';
+    return;
+  }
+
+  $('#wsItemsList').innerHTML = cab.items.map((r, idx) => {
+    const isPicked = r.picked === 'เบิกแล้ว';
     const isEditing = inlineEditId === r.id;
     const unitOpts = ['', 'BDL', 'CAR', 'BOX'].map(u => `<option value="${u}" ${r.unit === u ? 'selected' : ''}>${u || '- หน่วย -'}</option>`).join('');
     return `
-      <div class="cab-row">
-        <div class="cab-row-main">
-          <div class="cab-row-click" onclick="toggleInlineEdit('${jsStr(r.id)}')">
-            <div class="seq-num">${idx + 1}</div>
-            <div class="cab-row-info">
-              <div class="cab-row-title">${esc(r.desc || r.code)}</div>
-              <div class="cab-row-sub">LPN ${esc(r.lpn)} · Line ${esc(r.line)} · MFG ${dmy(r.mfg)}${r.note ? ' · 📝 ' + esc(r.note) : ''}</div>
-            </div>
-            <div class="cab-row-right">
-              <div class="cab-row-qty">${esc(r.qty)}</div>
-              <div class="cab-row-unit">${esc(r.unit)}</div>
-              <div class="edit-hint">${isEditing ? 'กำลังแก้' : 'แตะแก้'}</div>
-            </div>
+      <div class="pick-item ${isPicked ? 'picked' : ''}" style="flex-direction:column;align-items:stretch">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="seq-num" style="${isPicked ? 'background:var(--ok);color:#fff' : ''}">${isPicked ? '✓' : idx + 1}</div>
+          <div class="cab-row-info" style="cursor:pointer" onclick="toggleInlineEdit('${jsStr(r.id)}')">
+            <div class="cab-row-title">${esc(r.desc || r.code)}</div>
+            <div class="cab-row-sub">LPN: <b>${esc(r.lpn)}</b> · Line ${esc(r.line)} · MFG ${dmy(r.mfg)}${r.note ? ' · 📝 ' + esc(r.note) : ''}</div>
+            <div style="font-size:13px;font-weight:800;color:var(--p);margin-top:2px">จำนวน: ${esc(r.qty)} ${esc(r.unit)} <span style="font-weight:500;color:var(--m)">(แตะเพื่อแก้)</span></div>
           </div>
-          <button class="xs x" title="ลบรายการนี้" onclick="event.stopPropagation();del('${jsStr(r.id)}')">🗑 ลบ</button>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button class="pick-btn" onclick="togglePickItem('${jsStr(r.id)}')">${isPicked ? '✓ เบิกแล้ว' : '☐ กด Pick'}</button>
+            <button class="xs x" onclick="del('${jsStr(r.id)}')">🗑</button>
+          </div>
         </div>
         ${isEditing ? `
           <div class="inline-editor">
             <div class="row2 f">
-              <div>
-                <label>จำนวน *</label>
-                <input id="ed_qty_${esc(r.id)}" type="number" inputmode="numeric" value="${esc(r.qty)}">
-              </div>
-              <div>
-                <label>หน่วย</label>
-                <select id="ed_unit_${esc(r.id)}">${unitOpts}</select>
-              </div>
+              <div><label>จำนวน *</label><input id="ed_qty_${esc(r.id)}" type="number" inputmode="numeric" value="${esc(r.qty)}"></div>
+              <div><label>หน่วย</label><select id="ed_unit_${esc(r.id)}">${unitOpts}</select></div>
             </div>
-            <div class="f">
-              <label>หมายเหตุ</label>
-              <input id="ed_note_${esc(r.id)}" value="${esc(r.note)}">
-            </div>
+            <div class="f"><label>หมายเหตุ</label><input id="ed_note_${esc(r.id)}" value="${esc(r.note)}"></div>
             <div class="inline-actions">
               <button class="s ok" style="flex:1" onclick="saveInlineEdit('${jsStr(r.id)}')">✓ บันทึกที่แก้</button>
-              <button class="s x" onclick="del('${jsStr(r.id)}')">🗑 ลบรายการ</button>
               <button class="s g" style="margin:0" onclick="toggleInlineEdit(null)">ปิด</button>
             </div>
           </div>` : ''}
@@ -750,74 +1177,30 @@ function renderCabinetRowsHtml(items) {
   }).join('');
 }
 
-// หน้า Pick list: แสดงเฉพาะตู้ที่เปิดไว้ (ทั้งที่ยืนยันเปิดตู้แล้วและที่มีรายการในระบบ)
-function getPickableCabinets() {
-  const grouped = groupCabinets();
-  const map = new Map();
-  openedCabinets.forEach(c => {
-    map.set(c.key, { ...c, items: [] });
-  });
-  grouped.forEach(c => {
-    if (map.has(c.key)) {
-      map.get(c.key).items = c.items;
-    } else {
-      map.set(c.key, c);
-    }
-  });
-  return Array.from(map.values());
+async function quickCloseCabinet(key) {
+  const cab = getAllCabinets().find(c => c.key === key);
+  if (!cab) return;
+  if (!cab.total) {
+    return toast('ตู้นี้ยังไม่มีรายการสินค้า กรุณาเข้าไปลงข้อมูลก่อนปิดตู้', 1);
+  }
+  if (!confirm(`ยืนยันปิดตู้เลขที่ "${cab.orderNo}" [${cab.wh}] (${cab.total} รายการ) ใช่หรือไม่?`)) return;
+
+  busy = true;
+  try {
+    await api({ action: 'closeCabinet', orderNo: cab.orderNo, req: cab.req, wh: cab.wh });
+  } catch (e) {}
+  busy = false;
+
+  closedCabMap[key] = { closedAt: todayStr, closedTime: nowTimeStr() };
+  saveLocalState_();
+  if (activeWorkspaceKey === key) closePickWorkspace();
+  updateNavBadges();
+  renderPickBoard();
+  toast(`🔒 ปิดตู้เลขที่ ${cab.orderNo} [${cab.wh}] เรียบร้อยแล้ว`);
 }
 
-function renderPickPage() {
-  const cabs = getPickableCabinets();
-  $('#pickCnt').textContent = `Pick list (${cabs.length})`;
-
-  const activeKey = cabinetOpen ? getCabKey($('#orderNo').value.trim(), getCurrentReq(), getCurrentWh()) : null;
-  if (!selectedPickCabKey || !cabs.some(c => c.key === selectedPickCabKey)) {
-    selectedPickCabKey = (activeKey && cabs.some(c => c.key === activeKey)) ? activeKey : (cabs[0] ? cabs[0].key : null);
-  }
-
-  if (!cabs.length) {
-    $('#pickCabSelect').innerHTML = '<option value="">ยังไม่มีตู้ที่เปิดไว้</option>';
-    $('#pickCabLabel').textContent = 'ยังไม่มีตู้สำหรับ Pick';
-    $('#pickStatText').textContent = '0 / 0 รายการ';
-    $('#pickBarFill').style.width = '0%';
-    $('#pickItemsList').innerHTML = '<div class="empty">ยังไม่มีตู้ที่ยืนยันเปิดไว้<br>ไปที่หน้า "สร้างตู้" แล้วกด "ยืนยันเปิดตู้" เพื่อสร้างตู้ไว้ Pick</div>';
-    return;
-  }
-
-  $('#pickCabSelect').innerHTML = cabs.map(c =>
-    `<option value="${esc(c.key)}" ${c.key === selectedPickCabKey ? 'selected' : ''}>ตู้ ${esc(c.orderNo)} · ${esc(c.wh)} · ${esc(c.req)} (${c.items.length} รายการ)</option>`
-  ).join('');
-
-  const cab = cabs.find(c => c.key === selectedPickCabKey) || cabs[0];
-  const items = cab.items;
-  const pickedCount = items.filter(x => x.picked === 'เบิกแล้ว').length;
-  const pct = items.length ? Math.round((pickedCount / items.length) * 100) : 0;
-
-  $('#pickCabLabel').textContent = `ตู้เลขที่ ${cab.orderNo} (${cab.wh}) · ${cab.req}`;
-  $('#pickStatText').textContent = `${pickedCount} / ${items.length} รายการ (${pct}%)`;
-  $('#pickBarFill').style.width = pct + '%';
-
-  if (!items.length) {
-    $('#pickItemsList').innerHTML = `<div class="empty">ยืนยันเปิดตู้ <b>${esc(cab.orderNo)} (${esc(cab.wh)})</b> ไว้แล้ว แต่ยังไม่มีรายการสินค้าในตู้นี้<br>กลับไปหน้า "สร้างตู้" เพื่อสแกน QR เพิ่มรายการได้ครับ</div>`;
-    return;
-  }
-
-  $('#pickItemsList').innerHTML = items.map((r, idx) => {
-    const isPicked = r.picked === 'เบิกแล้ว';
-    return `
-      <div class="pick-item ${isPicked ? 'picked' : ''}">
-        <div class="seq-num" style="${isPicked ? 'background:var(--ok);color:#fff' : ''}">${isPicked ? '✓' : idx + 1}</div>
-        <div class="cab-row-info">
-          <div class="cab-row-title">${esc(r.desc || r.code)}</div>
-          <div class="cab-row-sub">LPN: <b>${esc(r.lpn)}</b> · Line ${esc(r.line)} · MFG ${dmy(r.mfg)}</div>
-          <div style="font-size:13px;font-weight:800;color:var(--p);margin-top:2px">จำนวนเบิก: ${esc(r.qty)} ${esc(r.unit)}</div>
-        </div>
-        <button class="pick-btn" onclick="togglePickItem('${jsStr(r.id)}')">
-          ${isPicked ? '✓ เบิกแล้ว' : '☐ กด Pick'}
-        </button>
-      </div>`;
-  }).join('');
+function closeCabinetFromWorkspace() {
+  if (activeWorkspaceKey) quickCloseCabinet(activeWorkspaceKey);
 }
 
 async function togglePickItem(id) {
@@ -838,24 +1221,18 @@ async function togglePickItem(id) {
   }
 }
 
-async function markAllPicked() {
-  if (busy) return;
-  const cab = getPickableCabinets().find(c => c.key === selectedPickCabKey);
-  if (!cab) return toast('ไม่พบตู้ที่เลือก');
-  if (!cab.items.length) return toast('ยังไม่มีรายการในตู้นี้');
-  if (!cab.items.some(x => x.picked !== 'เบิกแล้ว')) return toast('Pick ครบทุกรายการในตู้นี้แล้ว');
+async function markAllPickedInWorkspace() {
+  if (busy || !activeWorkspaceKey) return;
+  const cab = getAllCabinets().find(c => c.key === activeWorkspaceKey);
+  if (!cab || !cab.items.length) return toast('ยังไม่มีรายการในตู้นี้', 1);
+  if (!cab.items.some(x => x.picked !== 'เบิกแล้ว')) return toast('Pick ครบทุกรายการแล้ว');
   busy = true;
   toast('กำลังอัปเดต Pick ครบทั้งหมด...');
   try {
-    const res = await api({
-      action: 'pickCabinet',
-      orderNo: cab.orderNo,
-      req: cab.req,
-      wh: cab.wh
-    });
+    const res = await api({ action: 'pickCabinet', orderNo: cab.orderNo, req: cab.req, wh: cab.wh });
     R = res.rows;
     renderAll();
-    toast('✓ บันทึก Pick ครบทุกรายการในตู้แล้ว');
+    toast('✓ บันทึก Pick ครบทุกรายการ (Done) แล้ว');
   } catch (e) {
     toast('อัปเดตไม่สำเร็จ: ' + e.message, 1);
   } finally {
@@ -863,116 +1240,171 @@ async function markAllPicked() {
   }
 }
 
-function toggleInlineEdit(id) {
-  inlineEditId = (inlineEditId === id) ? null : id;
-  renderAll();
-  if (inlineEditId) {
-    setTimeout(() => {
-      const el = document.getElementById('ed_qty_' + inlineEditId);
-      if (el) el.focus();
-    }, 60);
-  }
-}
+/* =========================================================
+   หน้า 3: หน้าปิดตู้ (แสดงตู้ที่ปิดไปแล้ว + แก้ไขต้องใส่รหัส WT1234)
+   ========================================================= */
+function renderClosedPage() {
+  const closedList = getAllCabinets().filter(c => c.isClosed);
+  $('#cnt').textContent = `ปิดตู้ (${closedList.length})`;
 
-async function saveInlineEdit(id) {
-  if (busy) return;
-  const orig = R.find(x => x.id === id);
-  if (!orig) return;
-  const qEl = document.getElementById('ed_qty_' + id);
-  const uEl = document.getElementById('ed_unit_' + id);
-  const nEl = document.getElementById('ed_note_' + id);
-  const newQty = Number(qEl ? qEl.value : orig.qty);
-  if (!(newQty > 0)) {
-    if (qEl) qEl.focus();
-    return toast('กรอกจำนวนให้มากกว่า 0', 1);
+  if (!closedList.length) {
+    $('#closedGridView').innerHTML = '<div class="empty">ยังไม่มีตู้ที่ปิดไปแล้ว<br>เมื่อกดปิดตู้จากหน้า Pick list ตู้จะมาแสดงที่นี่</div>';
+    return;
   }
 
-  const updatedRec = {
-    ...orig,
-    qty: newQty,
-    unit: uEl ? uEl.value.trim() : orig.unit,
-    note: nEl ? nEl.value.trim() : orig.note
-  };
+  $('#closedGridView').innerHTML = closedList.map(c => {
+    const totalQty = c.items.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+    const isUnlocked = unlockedClosedKeys.has(c.key);
+    return `
+      <div class="cab-card">
+        <div class="cab-card-head">
+          <div>
+            <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap">
+              <span class="step-tag ok">🔒 ปิดตู้แล้ว (Closed)</span>
+              <span class="step-tag">${esc(c.wh)}</span>
+              ${isUnlocked ? '<span class="step-tag warn">🔓 ปลดล็อกแก้ไขแล้ว</span>' : ''}
+            </div>
+            <div class="ttl">เลขที่ ${esc(c.orderNo)}</div>
+            <div class="mt" style="margin:2px 0 0">ผู้เบิก: ${esc(c.req)} · ปิดตู้เมื่อ ${dmy(closedCabMap[c.key]?.closedAt || c.date)} ${esc(c.closedTime)}</div>
+          </div>
+          <div style="text-align:right">
+            <span class="pill">${c.items.length} รายการ</span>
+            <div style="font-size:13px;color:var(--m);margin-top:6px">รวม ${totalQty}</div>
+          </div>
+        </div>
+        <div class="cab-card-foot">
+          <button class="s warn" style="flex:1;margin:0" onclick="requestEditClosedCabinet('${jsStr(c.key)}')">
+            ${isUnlocked ? '✏️ เข้าแก้ไขรายการในตู้' : '🔑 แก้ไขข้อมูล (ใส่รหัส WT1234)'}
+          </button>
+          <button class="s ok" style="flex:1;margin:0" onclick="goSummaryCabinet('${jsStr(c.key)}')">📊 ดูสรุปใบเบิก</button>
+        </div>
+      </div>`;
+  }).join('');
 
-  busy = true;
-  toast('กำลังอัปเดตรายการ...');
-  try {
-    const res = await api({ action: 'save', rec: updatedRec });
-    R = res.rows;
-    inlineEditId = null;
-    renderAll();
-    toast('✓ อัปเดตรายการเรียบร้อยแล้ว');
-  } catch (e) {
-    toast('อัปเดตไม่สำเร็จ: ' + e.message, 1);
-  } finally {
-    busy = false;
+  if (selectedClosedKey) openClosedDetail(selectedClosedKey);
+}
+
+function requestEditClosedCabinet(key) {
+  if (unlockedClosedKeys.has(key)) {
+    openClosedDetail(key);
+    return;
   }
+  pendingUnlockKey = key;
+  $('#pwdInput').value = '';
+  $('#pwdModal').classList.remove('hide');
+  setTimeout(() => $('#pwdInput').focus(), 80);
 }
 
-function renderCabinetInside() {
-  const no = $('#orderNo').value.trim();
-  const reqVal = getCurrentReq();
-  const whVal = getCurrentWh();
-  $('#openScreen').classList.toggle('hide', cabinetOpen);
-  $('#insideScreen').classList.toggle('hide', !cabinetOpen);
-  if (!cabinetOpen) return;
-
-  const items = getCabinetItems();
-  $('#cabTitle').textContent = 'ตู้เลขที่ ' + no;
-  $('#cabReq').innerHTML = `<span class="wh-pill">${esc(whVal)}</span> <span>ผู้เบิก: ${esc(reqVal)}</span>`;
-  $('#cabCount').textContent = items.length;
-  $('#cabItemsList').innerHTML = renderCabinetRowsHtml(items);
+function closePwdModal() {
+  pendingUnlockKey = null;
+  $('#pwdModal').classList.add('hide');
 }
 
-// ยืนยันเปิดตู้ (สร้างตู้ไว้ Pick ในหน้า Pick list)
-$('#openCab').onclick = () => {
-  const no = $('#orderNo').value.trim();
-  const reqVal = getCurrentReq();
-  const whVal = getCurrentWh();
-  if (!no) { $('#orderNo').focus(); return toast('กรอกเลขที่ใบเบิกก่อนยืนยันเปิดตู้', 1); }
-  if (!whVal) { $('#wh').focus(); return toast('เลือกคลังสินค้า (WH) ก่อนยืนยันเปิดตู้', 1); }
-  if (!reqVal) { $('#oth').focus(); return toast('ระบุผู้เบิกก่อนยืนยันเปิดตู้', 1); }
+function submitPwdModal() {
+  const val = $('#pwdInput').value.trim();
+  if (val !== EDIT_CLOSED_PASS) {
+    $('#pwdInput').value = '';
+    $('#pwdInput').focus();
+    return toast('⛔ รหัสผ่านไม่ถูกต้อง (ต้องใช้รหัส WT1234 เท่านั้น)', 1);
+  }
+  const key = pendingUnlockKey;
+  closePwdModal();
+  if (!key) return;
+  unlockedClosedKeys.add(key);
+  toast('🔓 ยืนยันรหัสผ่านถูกต้อง ปลดล็อกแก้ไขตู้แล้ว');
+  openClosedDetail(key);
+}
 
-  if (!confirm(`ยืนยันเปิดตู้เลขที่ "${no}" [${whVal}] (${reqVal}) เพื่อนำไป Pick ในหน้า Pick list ใช่หรือไม่?`)) return;
+$('#pwdInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); submitPwdModal(); }
+});
 
-  try {
-    localStorage.setItem('np_no', no);
-    localStorage.setItem('np_req', $('#req').value);
-    localStorage.setItem('np_wh', whVal);
-  } catch (e) {}
+function openClosedDetail(key) {
+  selectedClosedKey = key;
+  const cab = getAllCabinets().find(c => c.key === key);
+  if (!cab) return backToClosedList();
 
-  registerOpenedCabinet(no, reqVal, whVal);
-  cabinetOpen = true;
+  $('#closedGridView').classList.add('hide');
+  $('#closedDetailView').classList.remove('hide');
+
+  const totalQty = cab.items.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+  $('#closedDetailHeader').innerHTML = `
+    <div class="sec-hd">
+      <div style="display:flex;gap:6px;align-items:center">
+        <span class="step-tag warn">🔓 กำลังแก้ไขตู้ที่ปิดแล้ว</span>
+        <span class="step-tag">${esc(cab.wh)}</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="s g" style="margin:0" onclick="reopenClosedCabinet('${jsStr(cab.key)}')">↩ เปิดตู้กลับไปทำต่อ</button>
+        <button class="s x" onclick="deleteCabinet('${jsStr(cab.orderNo)}','${jsStr(cab.req)}','${jsStr(cab.wh)}',${cab.items.length})">🗑 ลบตู้</button>
+      </div>
+    </div>
+    <div class="ttl">ตู้เลขที่ ${esc(cab.orderNo)} (${esc(cab.wh)})</div>
+    <div class="mt" style="margin-bottom:0">ผู้เบิก: <b>${esc(cab.req)}</b> · ${cab.items.length} รายการ · รวมจำนวน ${totalQty}</div>
+  `;
+
+  $('#closedDetailList').innerHTML = cab.items.map((r, idx) => {
+    const isEditing = inlineEditId === r.id;
+    const unitOpts = ['', 'BDL', 'CAR', 'BOX'].map(u => `<option value="${u}" ${r.unit === u ? 'selected' : ''}>${u || '- หน่วย -'}</option>`).join('');
+    return `
+      <div class="cab-row">
+        <div class="cab-row-main">
+          <div class="cab-row-click" onclick="toggleInlineEdit('${jsStr(r.id)}')">
+            <div class="seq-num">${idx + 1}</div>
+            <div class="cab-row-info">
+              <div class="cab-row-title">${esc(r.desc || r.code)}</div>
+              <div class="cab-row-sub">LPN ${esc(r.lpn)} · Line ${esc(r.line)} · MFG ${dmy(r.mfg)}${r.note ? ' · 📝 ' + esc(r.note) : ''}</div>
+            </div>
+            <div class="cab-row-right">
+              <div class="cab-row-qty">${esc(r.qty)}</div>
+              <div class="cab-row-unit">${esc(r.unit)}</div>
+            </div>
+          </div>
+          <button class="xs x" onclick="del('${jsStr(r.id)}')">🗑 ลบ</button>
+        </div>
+        ${isEditing ? `
+          <div class="inline-editor">
+            <div class="row2 f">
+              <div><label>จำนวน *</label><input id="ed_qty_${esc(r.id)}" type="number" inputmode="numeric" value="${esc(r.qty)}"></div>
+              <div><label>หน่วย</label><select id="ed_unit_${esc(r.id)}">${unitOpts}</select></div>
+            </div>
+            <div class="f"><label>หมายเหตุ</label><input id="ed_note_${esc(r.id)}" value="${esc(r.note)}"></div>
+            <div class="inline-actions">
+              <button class="s ok" style="flex:1" onclick="saveInlineEdit('${jsStr(r.id)}')">✓ บันทึกที่แก้</button>
+              <button class="s g" style="margin:0" onclick="toggleInlineEdit(null)">ปิด</button>
+            </div>
+          </div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function backToClosedList() {
+  selectedClosedKey = null;
   inlineEditId = null;
-  $('#item').classList.add('hide');
-  bar();
-  renderAll();
-  toast(`✅ ยืนยันเปิดตู้ ${no} [${whVal}] แล้ว — พร้อมให้เลือกในหน้า Pick list`);
-};
+  $('#closedDetailView').classList.add('hide');
+  $('#closedGridView').classList.remove('hide');
+  renderClosedPage();
+}
 
-$('#backOpen').onclick = () => {
-  cabinetOpen = false;
-  inlineEditId = null;
-  $('#item').classList.add('hide');
-  bar();
-  renderCabinetInside();
-};
+function reopenClosedCabinet(key) {
+  if (!confirm('ต้องการเปิดตู้นี้กลับไปแก้ไข/สแกนเพิ่มในหน้า Pick list ใช่หรือไม่?')) return;
+  delete closedCabMap[key];
+  saveLocalState_();
+  backToClosedList();
+  updateNavBadges();
+  toast('↩ เปิดตู้กลับเข้าสู่หน้า Pick list เรียบร้อยแล้ว');
+  tab(2);
+}
 
-$('#closeCab').onclick = () => {
-  const no = $('#orderNo').value.trim();
-  const whVal = getCurrentWh();
-  const reqVal = getCurrentReq();
-  const items = getCabinetItems();
-  selectedCabKey = getCabKey(no, reqVal, whVal);
-  cabinetOpen = false;
-  inlineEditId = null;
-  $('#item').classList.add('hide');
-  bar();
-  renderCabinetInside();
-  toast(`🔒 เข้าสู่หน้าปิดตู้เลขที่ ${no} [${whVal}] (${items.length} รายการ)`);
-  tab(3);
-};
+function goSummaryCabinet(key) {
+  checkedCabs.clear();
+  checkedCabs.add(key);
+  tab(4);
+}
 
+/* =========================================================
+   API & สแกน QR Code (ใช้ในหน้า Pick list Workspace)
+   ========================================================= */
 async function api(payload) {
   const res = await fetch(API_URL, {
     method: 'POST',
@@ -990,13 +1422,7 @@ async function api(payload) {
     const d = await api({ action: 'init' });
     M = d.master || {};
     R = d.rows || [];
-    groupCabinets().forEach(c => {
-      checkedCabs.add(c.key);
-      if (!openedCabinets.some(o => o.key === c.key)) {
-        openedCabinets.push({ key: c.key, orderNo: c.orderNo, req: c.req, wh: c.wh, openedAt: c.date || '' });
-      }
-    });
-    saveOpenedCabs_();
+    getAllCabinets().forEach(c => checkedCabs.add(c.key));
     $('#syncSt').textContent = 'พร้อมใช้งาน';
     renderAll();
   } catch (e) {
@@ -1039,15 +1465,15 @@ $('#code').oninput = () => { lookup(); show(); };
 ['desc', 'lpn', 'line', 'ms', 'mfg', 'exp'].forEach(k => $('#' + k).addEventListener('input', show));
 
 function onScan(raw) {
-  if (!cabinetOpen) {
-    toast('กรุณายืนยันเปิดตู้ก่อนสแกน QR', 1);
+  const cab = getAllCabinets().find(c => c.key === activeWorkspaceKey);
+  if (!cab) {
+    toast('กรุณาเลือกตู้ในหน้า Pick list ก่อนสแกน QR', 1);
     return false;
   }
   const o = parse(raw);
   if (!o) { toast('QR ไม่ถูกรูปแบบ: ' + raw.slice(0, 30), 1); return false; }
 
-  const cabItems = getCabinetItems();
-  const isDupInSameCab = cabItems.some(r => r.lpn.trim().toLowerCase() === o.lpn.trim().toLowerCase());
+  const isDupInSameCab = cab.items.some(r => r.lpn.trim().toLowerCase() === o.lpn.trim().toLowerCase());
   if (isDupInSameCab) {
     if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
     $('#scan').value = '';
@@ -1061,7 +1487,6 @@ function onScan(raw) {
   $('#note').value = '';
   lookup();
   show();
-  $('#save').textContent = '➕ เพิ่มรายการเพื่อสแกนต่อ';
   if (navigator.vibrate) navigator.vibrate(70);
   if (!M[o.code]) toast('ไม่พบ Code ใน Master Item — เปิด "แก้ไขรายละเอียด"', 1);
   $('#scan').value = '';
@@ -1126,7 +1551,7 @@ async function stopCam() {
 $('#stop').onclick = stopCam;
 
 function clr() {
-  F.forEach(k => { if (k !== 'orderNo') $('#' + k).value = ''; });
+  F.forEach(k => $('#' + k).value = '');
   editId = null;
   $('#item').classList.add('hide');
   bar();
@@ -1135,43 +1560,77 @@ $('#clr').onclick = clr;
 
 $('#save').onclick = async () => {
   if (busy) return;
+  const cab = getAllCabinets().find(c => c.key === activeWorkspaceKey);
+  if (!cab) return toast('ไม่พบตู้ที่เลือก', 1);
+
   const v = {};
   F.forEach(k => v[k] = $('#' + k).value.trim());
-  v.req = getCurrentReq();
-  v.wh = getCurrentWh();
+  v.orderNo = cab.orderNo;
+  v.req = cab.req;
+  v.wh = cab.wh;
   v.picked = 'รอเบิก';
 
-  if (!v.orderNo) { $('#orderNo').focus(); scrollTo(0, 0); return toast('กรอกเลขที่ใบเบิกก่อน', 1); }
-  if (!v.req) { $('#oth').focus(); return toast('ระบุผู้เบิก', 1); }
-  if (!(+v.qty > 0)) { $('#qty').focus(); return toast('กรอกจำนวนก่อนเพิ่มรายการ', 1); }
+  if (!(+v.qty > 0)) { $('#qty').focus(); return toast('กรอกจำนวนก่อนบันทึกรายการ', 1); }
   if (!v.lpn || !v.code) return toast('ต้องมี LPN และ Code', 1);
 
-  const dupSameCab = !editId && getCabinetItems().some(r => r.lpn.trim().toLowerCase() === v.lpn.toLowerCase());
-  if (dupSameCab) {
-    return toast(`⛔ ห้ามเพิ่มซ้ำ! LPN "${v.lpn}" อยู่ในตู้นี้แล้ว`, 1);
-  }
-  if (!editId && R.some(r => r.lpn.trim().toLowerCase() === v.lpn.toLowerCase()) && !confirm('LPN นี้เคยบันทึกในตู้อื่นแล้ว ต้องการเพิ่มลงตู้นี้หรือไม่?')) return;
+  const dupSameCab = cab.items.some(r => r.lpn.trim().toLowerCase() === v.lpn.toLowerCase());
+  if (dupSameCab) return toast(`⛔ ห้ามเพิ่มซ้ำ! LPN "${v.lpn}" อยู่ในตู้นี้แล้ว`, 1);
 
-  v.id = editId || '';
+  v.id = '';
   busy = true;
-  const prevLabel = $('#save').textContent;
-  $('#save').textContent = 'กำลังเพิ่มรายการ...';
+  $('#save').textContent = 'กำลังบันทึก...';
   try {
     const res = await api({ action: 'save', rec: v });
     R = res.rows;
-    registerOpenedCabinet(v.orderNo, v.req, v.wh);
+    checkedCabs.add(cab.key);
     clr();
-    cabinetOpen = true;
     renderAll();
-    toast(`✓ เพิ่มรายการลงตู้ [${v.wh}] แล้ว — สแกนรายการถัดไปได้เลย`);
-    scrollTo(0, 0);
+    toast(`✓ บันทึกรายการลงตู้ ${cab.orderNo} [${cab.wh}] แล้ว`);
   } catch (e) {
-    toast('เพิ่มรายการไม่สำเร็จ: ' + e.message, 1);
+    toast('บันทึกไม่สำเร็จ: ' + e.message, 1);
   } finally {
     busy = false;
-    $('#save').textContent = prevLabel || '➕ เพิ่มรายการเพื่อสแกนต่อ';
+    $('#save').textContent = '➕ บันทึกรายการลงตู้';
   }
 };
+
+function toggleInlineEdit(id) {
+  inlineEditId = (inlineEditId === id) ? null : id;
+  renderAll();
+}
+
+async function saveInlineEdit(id) {
+  if (busy) return;
+  const orig = R.find(x => x.id === id);
+  if (!orig) return;
+  const qEl = document.getElementById('ed_qty_' + id);
+  const uEl = document.getElementById('ed_unit_' + id);
+  const nEl = document.getElementById('ed_note_' + id);
+  const newQty = Number(qEl ? qEl.value : orig.qty);
+  if (!(newQty > 0)) { if (qEl) qEl.focus(); return toast('กรอกจำนวนให้มากกว่า 0', 1); }
+
+  busy = true;
+  toast('กำลังอัปเดตรายการ...');
+  try {
+    const res = await api({
+      action: 'save',
+      rec: {
+        ...orig,
+        qty: newQty,
+        unit: uEl ? uEl.value.trim() : orig.unit,
+        note: nEl ? nEl.value.trim() : orig.note
+      }
+    });
+    R = res.rows;
+    inlineEditId = null;
+    renderAll();
+    toast('✓ อัปเดตรายการเรียบร้อยแล้ว');
+  } catch (e) {
+    toast('อัปเดตไม่สำเร็จ: ' + e.message, 1);
+  } finally {
+    busy = false;
+  }
+}
 
 async function del(id) {
   if (busy || !confirm('ยืนยันลบรายการนี้ออกจากตู้?')) return;
@@ -1198,13 +1657,10 @@ async function deleteCabinet(orderNo, reqVal, whVal, countItems) {
     R = res.rows;
     const key = getCabKey(orderNo, reqVal, whVal);
     openedCabinets = openedCabinets.filter(c => c.key !== key);
-    saveOpenedCabs_();
+    delete closedCabMap[key];
+    saveLocalState_();
     checkedCabs.delete(key);
-    if (selectedCabKey === key) {
-      selectedCabKey = null;
-      $('#cabDetailView').classList.add('hide');
-      $('#cabGridView').classList.remove('hide');
-    }
+    if (selectedClosedKey === key) backToClosedList();
     renderAll();
     toast(`🗑 ลบตู้เลขที่ ${orderNo} [${whVal}] เรียบร้อยแล้ว`);
   } catch (e) {
@@ -1214,113 +1670,16 @@ async function deleteCabinet(orderNo, reqVal, whVal, countItems) {
   }
 }
 
-function finalizeCloseCabinet(orderNo, reqVal, whVal, countItems) {
-  toast(`🔒 ปิดตู้เลขที่ ${orderNo} [${whVal}] (${countItems} รายการ) เรียบร้อย — ไปหน้าสรุปใบเบิก`);
-  tab(4);
-}
-
-function groupCabinets() {
-  const map = {};
-  R.forEach(r => {
-    const whVal = r.wh || 'WH1';
-    const key = getCabKey(r.orderNo, r.req, whVal);
-    if (!map[key]) {
-      map[key] = {
-        key,
-        orderNo: r.orderNo || '-',
-        req: r.req || '-',
-        wh: whVal,
-        date: r.date || '',
-        items: []
-      };
-    }
-    map[key].items.push(r);
-  });
-  return Object.values(map).reverse();
-}
-
-function openCabinetDetail(key) {
-  selectedCabKey = key;
-  const cab = groupCabinets().find(c => c.key === key);
-  if (!cab) {
-    selectedCabKey = null;
-    $('#cabGridView').classList.remove('hide');
-    $('#cabDetailView').classList.add('hide');
-    return;
-  }
-
-  $('#cabGridView').classList.add('hide');
-  $('#cabDetailView').classList.remove('hide');
-
-  const totalQty = cab.items.reduce((s, x) => s + (Number(x.qty) || 0), 0);
-  $('#cabDetailHeader').innerHTML = `
-    <div class="sec-hd">
-      <div style="display:flex;gap:6px;align-items:center">
-        <span class="step-tag ok">ข้อมูลตู้ใบเบิก</span>
-        <span class="step-tag">${esc(cab.wh)}</span>
-      </div>
-      <div style="display:flex;gap:6px">
-        <button class="s ok" onclick="finalizeCloseCabinet('${jsStr(cab.orderNo)}','${jsStr(cab.req)}','${jsStr(cab.wh)}',${cab.items.length})">🔒 ปิดตู้ & สรุป</button>
-        <button class="s x" onclick="deleteCabinet('${jsStr(cab.orderNo)}','${jsStr(cab.req)}','${jsStr(cab.wh)}',${cab.items.length})">🗑 ลบตู้</button>
-      </div>
-    </div>
-    <div class="ttl">ตู้เลขที่ ${esc(cab.orderNo)} (${esc(cab.wh)})</div>
-    <div class="mt" style="margin-bottom:0">ผู้เบิก: <b>${esc(cab.req)}</b> · ${cab.items.length} รายการ · รวมจำนวน ${totalQty}</div>
-  `;
-
-  $('#cabDetailList').innerHTML = renderCabinetRowsHtml(cab.items);
-}
-
-$('#backToCabs').onclick = () => {
-  selectedCabKey = null;
-  inlineEditId = null;
-  $('#cabDetailView').classList.add('hide');
-  $('#cabGridView').classList.remove('hide');
-};
-
-function renderCabs() {
-  const cabs = groupCabinets();
-  $('#cnt').textContent = `ปิดตู้ (${cabs.length})`;
-  $('#cabGridView').innerHTML = cabs.length
-    ? cabs.map(c => {
-        const totalQty = c.items.reduce((s, x) => s + (Number(x.qty) || 0), 0);
-        return `
-          <div class="cab-card">
-            <div class="cab-card-head" onclick="openCabinetDetail('${jsStr(c.key)}')">
-              <div>
-                <div style="display:flex;gap:6px;margin-bottom:6px">
-                  <span class="step-tag">🔒 ตู้พร้อมปิด</span>
-                  <span class="step-tag warn">${esc(c.wh)}</span>
-                </div>
-                <div class="ttl">เลขที่ ${esc(c.orderNo)}</div>
-                <div class="mt" style="margin:2px 0 0">ผู้เบิก: ${esc(c.req)}${c.date ? ' · ' + dmy(c.date) : ''}</div>
-              </div>
-              <div style="text-align:right">
-                <span class="pill">${c.items.length} รายการ</span>
-                <div style="font-size:13px;color:var(--m);margin-top:6px">รวม ${totalQty}</div>
-              </div>
-            </div>
-            <div class="cab-card-foot">
-              <button class="s g" style="flex:1;margin:0" onclick="openCabinetDetail('${jsStr(c.key)}')">ดู/แก้ไขรายการ</button>
-              <button class="s ok" style="flex:1;margin:0" onclick="finalizeCloseCabinet('${jsStr(c.orderNo)}','${jsStr(c.req)}','${jsStr(c.wh)}',${c.items.length})">🔒 ปิดตู้</button>
-              <button class="s x" onclick="deleteCabinet('${jsStr(c.orderNo)}','${jsStr(c.req)}','${jsStr(c.wh)}',${c.items.length})">🗑 ลบ</button>
-            </div>
-          </div>`;
-      }).join('')
-    : '<div class="empty">ยังไม่มีตู้ใบเบิก<br>ไปที่หน้า "สร้างตู้" เพื่อสร้างและยืนยันเปิดตู้</div>';
-
-  if (selectedCabKey) {
-    openCabinetDetail(selectedCabKey);
-  }
-}
-
+/* =========================================================
+   หน้า 4: หน้าสรุปใบเบิก (Auto Full-Screen Responsive)
+   ========================================================= */
 function renderExportChecklist() {
-  const cabs = groupCabinets();
+  const cabs = getAllCabinets().filter(c => c.items.length > 0);
   const validKeys = new Set(cabs.map(c => c.key));
   checkedCabs = new Set([...checkedCabs].filter(k => validKeys.has(k)));
 
   if (!cabs.length) {
-    $('#cabCheckList').innerHTML = '<div class="empty" style="padding:10px 0">ยังไม่มีตู้ให้เลือก</div>';
+    $('#cabCheckList').innerHTML = '<div class="empty" style="padding:10px 0">ยังไม่มีตู้ที่มีรายการสินค้า</div>';
     $('#selCabSummary').textContent = 'ยังไม่มีข้อมูลตู้';
     $('#sum').textContent = '0 รายการ';
     renderSheetGrid();
@@ -1333,11 +1692,9 @@ function renderExportChecklist() {
     return `
       <label class="check-cab ${isChecked ? 'on' : ''}">
         <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCabCheck('${jsStr(c.key)}', this.checked)">
-        <div style="flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:8px">
-          <div>
-            <div style="font-weight:700;font-size:14px">ตู้เลขที่ ${esc(c.orderNo)} · <span style="color:var(--p)">${esc(c.wh)}</span> · ${esc(c.req)}</div>
-            <div style="font-size:12px;color:var(--m)">${c.items.length} รายการ · รวม ${totalQty}</div>
-          </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700;font-size:14px">ตู้ ${esc(c.orderNo)} · <span style="color:var(--p)">${esc(c.wh)}</span> · ${esc(c.req)}</div>
+          <div style="font-size:12px;color:var(--m)">${c.items.length} รายการ · รวม ${totalQty} · (${c.isClosed ? 'ปิดตู้แล้ว' : c.stage})</div>
         </div>
       </label>`;
   }).join('');
@@ -1356,7 +1713,7 @@ function toggleCabCheck(key, checked) {
 }
 
 $('#selAllCab').onclick = () => {
-  groupCabinets().forEach(c => checkedCabs.add(c.key));
+  getAllCabinets().filter(c => c.items.length > 0).forEach(c => checkedCabs.add(c.key));
   renderExportChecklist();
 };
 
@@ -1443,10 +1800,19 @@ function selectGsCell(tr, ref, val) {
   $('#gsFxVal').textContent = val;
 }
 
+function updateNavBadges() {
+  const all = getAllCabinets();
+  const activeCount = all.filter(c => !c.isClosed).length;
+  const closedCount = all.filter(c => c.isClosed).length;
+  $('#pickCnt').textContent = `Pick list (${activeCount})`;
+  $('#cnt').textContent = `ปิดตู้ (${closedCount})`;
+}
+
 function renderAll() {
-  renderCabinetInside();
-  renderPickPage();
-  renderCabs();
+  updateNavBadges();
+  renderPickBoard();
+  if (activeWorkspaceKey) renderPickWorkspace();
+  renderClosedPage();
   renderExportChecklist();
 }
 
