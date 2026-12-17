@@ -93,12 +93,30 @@ header{
   display:inline-flex;align-items:center;gap:5px
 }
 .sync-pill::before{content:"";width:7px;height:7px;border-radius:99px;background:currentColor}
+.settings-pill{
+  font-size:11.5px;background:#f1f5f9;color:var(--ink-2);border:1px solid var(--line-2);
+  padding:5px 10px;border-radius:99px;font-weight:700;white-space:nowrap;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;width:auto;height:auto
+}
+.settings-pill:hover{background:var(--primary-soft);color:var(--primary-dark);border-color:rgba(2,132,199,.3)}
 .user-pill{
   font-size:11.5px;background:#f1f5f9;color:var(--ink-2);border:1px solid var(--line-2);
   padding:5px 10px;border-radius:99px;font-weight:700;white-space:nowrap;cursor:pointer;
   display:inline-flex;align-items:center;gap:5px;width:auto;height:auto
 }
 .user-pill:hover{background:var(--danger-soft);color:var(--danger);border-color:rgba(220,38,38,.25)}
+
+/* Settings Modal Sections */
+.set-sec{
+  border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--surface-2)
+}
+.set-sec.danger{
+  background:#fef2f2;border-color:#fecaca
+}
+.set-sec-title{
+  font-size:14.5px;font-weight:800;color:var(--ink);margin:0 0 8px;display:flex;align-items:center;gap:6px
+}
+.set-sec.danger .set-sec-title{color:var(--danger)}
 
 /* =========================================================
    LAYOUT CONTAINER
@@ -203,6 +221,8 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
 button.ok,.btn.ok{background:var(--ok);color:#fff;box-shadow:0 4px 12px rgba(5,150,105,.2)}
 button.ok:hover,.btn.ok:hover{background:var(--ok-dark)}
 button.warn{background:var(--warn);color:#fff}
+button.danger{background:var(--danger);color:#fff}
+button.danger:hover{background:#b91c1c}
 button.s{height:38px;width:auto;padding:0 13px;font-size:13px;border-radius:10px}
 button.xs{height:34px;width:auto;padding:0 10px;font-size:12px;border-radius:9px}
 button.x{background:var(--danger-soft);color:var(--danger);border:1px solid rgba(220,38,38,.18)}
@@ -492,11 +512,11 @@ nav a.on .nav-ico{background:var(--primary-soft);color:var(--primary)}
 
 .modal-bg{
   position:fixed;inset:0;background:rgba(15,23,42,.52);backdrop-filter:blur(4px);
-  z-index:110;display:flex;align-items:center;justify-content:center;padding:16px
+  z-index:110;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto
 }
 .modal-box{
   background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;
-  width:100%;max-width:390px;box-shadow:0 24px 48px rgba(15,23,42,.22)
+  width:100%;max-width:410px;box-shadow:0 24px 48px rgba(15,23,42,.22);max-height:92vh;overflow-y:auto
 }
 
 #cv{position:fixed;inset:0;background:#000;z-index:115;display:none;flex-direction:column}
@@ -547,12 +567,12 @@ nav a.on .nav-ico{background:var(--primary-soft);color:var(--primary)}
     <div class="login-divider">สำหรับผู้ดูแลระบบ</div>
     <button class="g" id="btnOpenCreateUser">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-      สร้างผู้ใช้งานใหม่ (ต้องใส่รหัส WT1234)
+      สร้างผู้ใช้งานใหม่
     </button>
   </div>
 </div>
 
-<!-- Modal 1: ใส่รหัส WT1234 เพื่อเข้าสู่หน้าสร้าง User -->
+<!-- Modal 1: ใส่รหัสเพื่อเข้าสู่หน้าสร้าง User -->
 <div id="adminPinModal" class="modal-bg hide">
   <div class="modal-box">
     <div class="chip amber" style="margin-bottom:8px">🔒 ยืนยันสิทธิ์ผู้ดูแลระบบ</div>
@@ -589,6 +609,47 @@ nav a.on .nav-ico{background:var(--primary-soft);color:var(--primary)}
   </div>
 </div>
 
+<!-- Modal 3: ตั้งค่าบัญชีผู้ใช้ (แก้ไขรหัสผ่าน & ลบบัญชี) -->
+<div id="settingsModal" class="modal-bg hide">
+  <div class="modal-box">
+    <div class="sec-hd" style="margin-bottom:4px">
+      <span class="chip blue">⚙️ ตั้งค่าบัญชีผู้ใช้</span>
+      <button class="xs g" onclick="closeSettingsModal()">ปิด</button>
+    </div>
+    <div class="ttl" id="settingsUserTitle">บัญชี: -</div>
+    <div class="mt" style="margin-bottom:6px">จัดการรหัสผ่านหรือลบบัญชีผู้ใช้งานของคุณ</div>
+
+    <!-- ส่วนที่ 1: แก้ไขรหัสผ่าน -->
+    <div class="set-sec">
+      <div class="set-sec-title">🔑 แก้ไขรหัสผ่าน</div>
+      <div class="f">
+        <label>รหัสผ่านเดิม</label>
+        <input type="password" id="chgOldPwd" placeholder="กรอกรหัสผ่านปัจจุบัน" autocomplete="current-password">
+      </div>
+      <div class="f">
+        <label>รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label>
+        <input type="password" id="chgNewPwd" placeholder="กำหนดรหัสผ่านใหม่" autocomplete="new-password">
+      </div>
+      <div class="f">
+        <label>ยืนยันรหัสผ่านใหม่</label>
+        <input type="password" id="chgConfirmPwd" placeholder="กรอกรหัสผ่านใหม่อีกครั้ง" autocomplete="new-password">
+      </div>
+      <button class="ok s" style="width:100%;height:42px;margin-top:4px" id="btnChangePwd" onclick="submitChangePassword()">บันทึกรหัสผ่านใหม่</button>
+    </div>
+
+    <!-- ส่วนที่ 2: ลบบัญชีผู้ใช้ -->
+    <div class="set-sec danger">
+      <div class="set-sec-title">🗑 ลบบัญชีผู้ใช้</div>
+      <div style="font-size:12.5px;color:#991b1b;margin-bottom:10px">การลบบัญชีจะลบข้อมูลผู้ใช้ออกจากระบบถาวรและไม่สามารถกู้คืนได้</div>
+      <div class="f">
+        <label style="color:#991b1b">กรอกรหัสผ่านเพื่อยืนยันการลบ</label>
+        <input type="password" id="delAccPwd" placeholder="กรอกรหัสผ่านปัจจุบัน" autocomplete="current-password" style="background:#fff;border-color:#fca5a5">
+      </div>
+      <button class="danger s" style="width:100%;height:42px;margin-top:4px" id="btnDeleteAcc" onclick="submitDeleteAccount()">ลบบัญชีผู้ใช้นี้ถาวร</button>
+    </div>
+  </div>
+</div>
+
 <header>
   <div class="brand-wrap">
     <div class="brand-mark">
@@ -601,6 +662,10 @@ nav a.on .nav-ico{background:var(--primary-soft);color:var(--primary)}
   </div>
   <div class="hdr-right">
     <span class="sync-pill" id="syncSt">กำลังเชื่อมต่อ</span>
+    <button class="settings-pill hide" id="settingsBtn" onclick="openSettingsModal()" title="ตั้งค่าบัญชีผู้ใช้">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      ตั้งค่า
+    </button>
     <button class="user-pill hide" id="userBadge" onclick="logout()" title="กดเพื่อออกจากระบบ">
       <span id="userEmpTxt">-</span> · ออก
     </button>
@@ -782,7 +847,7 @@ nav a.on .nav-ico{background:var(--primary-soft);color:var(--primary)}
         </div>
       </div>
 
-      <!-- ตารางรายการที่อัพโหลดไว้ในตู้โหลด (5 คอลัมน์ตามข้อกำหนด) -->
+      <!-- ตารางรายการที่อัพโหลดไว้ในตู้โหลด -->
       <div class="card" id="wsPlanCard">
         <div class="sec-hd">
           <span class="chip blue">📋 รายการในตู้โหลด (จากไฟล์ Excel)</span>
@@ -979,7 +1044,7 @@ nav a.on .nav-ico{background:var(--primary-soft);color:var(--primary)}
   <button class="x" id="clr">ยกเลิก</button>
 </div>
 
-<!-- Modal ใส่รหัสผ่าน WT1234 สำหรับแก้ไขตู้ที่ปิดแล้ว -->
+<!-- Modal ใส่รหัสผ่านสำหรับแก้ไขตู้ที่ปิดแล้ว -->
 <div id="pwdModal" class="modal-bg hide">
   <div class="modal-box">
     <div class="chip red" style="margin-bottom:8px">🔒 ตู้นี้ถูกปิดแล้ว</div>
@@ -1078,12 +1143,9 @@ let pendingUnlockKey = null;
 let checkedCabs = new Set();
 let html5Qr = null, cameras = [], camIdx = 0, scanning = false;
 
-// สถานะสำหรับการอัพโหลด Excel สร้างตู้โหลด
 let excelRawRows = [];
 let excelHeaders = [];
 let parsedPlanItems = [];
-
-// สถานะตรวจสอบ QR เทียบพาเลทในตู้โหลด
 let qrPalletAllowed = true;
 
 const todayStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -1133,7 +1195,7 @@ function getCabKey(orderNo, reqVal, whVal) {
 }
 
 /* =========================================================
-   ระบบ Login & Create User (ต้องใส่รหัส WT1234 ก่อนสร้าง)
+   ระบบ Login, Create User & ตั้งค่าบัญชี (เปลี่ยนรหัส / ลบบัญชี)
    ========================================================= */
 function applyLoggedInUser(user) {
   currentUser = user;
@@ -1141,17 +1203,99 @@ function applyLoggedInUser(user) {
   $('#loginScreen').classList.add('hide');
   $('#userEmpTxt').textContent = user.empId;
   $('#userBadge').classList.remove('hide');
+  $('#settingsBtn').classList.remove('hide');
   tab(1);
+}
+
+function forceLogoutUI_() {
+  currentUser = null;
+  try { sessionStorage.removeItem('np_current_user'); } catch (e) {}
+  $('#userBadge').classList.add('hide');
+  $('#settingsBtn').classList.add('hide');
+  $('#settingsModal').classList.add('hide');
+  $('#loginPassword').value = '';
+  $('#loginErr').classList.add('hide');
+  $('#loginScreen').classList.remove('hide');
 }
 
 function logout() {
   if (!confirm('ต้องการออกจากระบบใช่หรือไม่?')) return;
-  currentUser = null;
-  try { sessionStorage.removeItem('np_current_user'); } catch (e) {}
-  $('#userBadge').classList.add('hide');
-  $('#loginPassword').value = '';
-  $('#loginErr').classList.add('hide');
-  $('#loginScreen').classList.remove('hide');
+  forceLogoutUI_();
+}
+
+function openSettingsModal() {
+  if (!currentUser) return;
+  $('#settingsUserTitle').textContent = `บัญชี: ${currentUser.empId}`;
+  $('#chgOldPwd').value = '';
+  $('#chgNewPwd').value = '';
+  $('#chgConfirmPwd').value = '';
+  $('#delAccPwd').value = '';
+  $('#settingsModal').classList.remove('hide');
+}
+
+function closeSettingsModal() {
+  $('#settingsModal').classList.add('hide');
+}
+
+async function submitChangePassword() {
+  if (!currentUser) return;
+  const oldPassword = $('#chgOldPwd').value.trim();
+  const newPassword = $('#chgNewPwd').value.trim();
+  const confirmPassword = $('#chgConfirmPwd').value.trim();
+
+  if (!oldPassword) { $('#chgOldPwd').focus(); return toast('กรุณากรอกรหัสผ่านเดิม', 1); }
+  if (!newPassword) { $('#chgNewPwd').focus(); return toast('กรุณากรอกรหัสผ่านใหม่', 1); }
+  if (newPassword.length < 4) { $('#chgNewPwd').focus(); return toast('รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร', 1); }
+  if (newPassword !== confirmPassword) { $('#chgConfirmPwd').focus(); return toast('ยืนยันรหัสผ่านใหม่ไม่ตรงกัน', 1); }
+
+  const btn = $('#btnChangePwd');
+  btn.disabled = true;
+  btn.textContent = 'กำลังบันทึก...';
+  try {
+    await api({
+      action: 'changePassword',
+      empId: currentUser.empId,
+      oldPassword,
+      newPassword
+    });
+    $('#chgOldPwd').value = '';
+    $('#chgNewPwd').value = '';
+    $('#chgConfirmPwd').value = '';
+    closeSettingsModal();
+    toast('✅ เปลี่ยนรหัสผ่านเรียบร้อยแล้ว');
+  } catch (e) {
+    toast('เปลี่ยนรหัสผ่านไม่สำเร็จ: ' + e.message, 1);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'บันทึกรหัสผ่านใหม่';
+  }
+}
+
+async function submitDeleteAccount() {
+  if (!currentUser) return;
+  const password = $('#delAccPwd').value.trim();
+  if (!password) { $('#delAccPwd').focus(); return toast('กรุณากรอกรหัสผ่านเพื่อยืนยันการลบบัญชี', 1); }
+  if (!confirm(`ยืนยันลบบัญชีผู้ใช้งาน "${currentUser.empId}" ถาวรใช่หรือไม่? การกระทำนี้ไม่สามารถกู้คืนได้`)) return;
+
+  const btn = $('#btnDeleteAcc');
+  btn.disabled = true;
+  btn.textContent = 'กำลังลบบัญชี...';
+  try {
+    const deletedId = currentUser.empId;
+    await api({
+      action: 'deleteUser',
+      empId: deletedId,
+      password
+    });
+    forceLogoutUI_();
+    $('#loginEmpId').value = '';
+    toast(`🗑 ลบบัญชี "${deletedId}" เรียบร้อยแล้ว`);
+  } catch (e) {
+    toast('ลบบัญชีไม่สำเร็จ: ' + e.message, 1);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'ลบบัญชีผู้ใช้นี้ถาวร';
+  }
 }
 
 function showLoginError(msg) {
@@ -1186,7 +1330,7 @@ $('#btnLogin').onclick = doLogin;
 $('#loginEmpId').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#loginPassword').focus(); } });
 $('#loginPassword').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } });
 
-// ปุ่มเปิดหน้าใส่รหัส WT1234 เพื่อสร้าง User
+// ปุ่มเปิดหน้าใส่รหัสเพื่อสร้าง User
 $('#btnOpenCreateUser').onclick = () => {
   $('#adminPinInput').value = '';
   $('#adminPinModal').classList.remove('hide');
@@ -1200,7 +1344,7 @@ function submitAdminPin() {
   if (val !== CREATE_USER_PIN) {
     $('#adminPinInput').value = '';
     $('#adminPinInput').focus();
-    return toast('⛔ รหัสไม่ถูกต้อง (ต้องใช้รหัส WT1234 เท่านั้น)', 1);
+    return toast('⛔ รหัสไม่ถูกต้อง', 1);
   }
   closeAdminPinModal();
   $('#newEmpId').value = '';
@@ -1248,6 +1392,7 @@ try {
     $('#loginScreen').classList.add('hide');
     $('#userEmpTxt').textContent = savedUser.empId;
     $('#userBadge').classList.remove('hide');
+    $('#settingsBtn').classList.remove('hide');
   }
 } catch (e) {}
 
@@ -1478,13 +1623,11 @@ $('#btnCreateLoadFromExcel').onclick = async () => {
   btn.disabled = true;
   btn.textContent = 'กำลังบันทึกตู้โหลด...';
   try {
-    // บันทึกลง Google Sheet (LoadPlans) เพื่อให้ทุกเครื่องเห็นตรงกัน
     const res = await api({ action: 'uploadLoadPlan', plan: planObj });
     if (Array.isArray(res.loadPlans)) {
       mergeLoadPlans_(res.loadPlans);
     }
   } catch (e) {
-    // หากออฟไลน์ยังเก็บไว้ในเครื่องได้ชั่วคราว
     toast('บันทึกลงเซิร์ฟเวอร์ไม่สำเร็จ (บันทึกในเครื่องชั่วคราว): ' + e.message, 1);
   } finally {
     btn.disabled = false;
@@ -1731,7 +1874,7 @@ function openPickWorkspace(key) {
   const cab = getAllCabinets().find(c => c.key === key);
   if (!cab) return;
   if (cab.isClosed) {
-    toast('ตู้นี้ปิดไปแล้ว หากต้องการแก้ไขให้ไปที่หน้า "ปิดตู้" และใส่รหัส WT1234', 1);
+    toast('ตู้นี้ปิดไปแล้ว หากต้องการแก้ไขให้ไปที่หน้า "ปิดตู้" และใส่รหัสผ่าน', 1);
     tab(3);
     return;
   }
@@ -1765,7 +1908,6 @@ function renderPickWorkspace() {
   $('#wsCabStat').textContent = `${cab.total} / ${cab.planTotal || cab.total}`;
   $('#wsItemCountLbl').textContent = `${cab.total} รายการ`;
 
-  // แสดงตารางรายการจากไฟล์ Excel ที่อัพไว้ (สถานที่จัดเก็บ, รหัสสินค้า, รายละเอียดสินค้า, จำนวน, พาเลท)
   const hasPlan = cab.planItems && cab.planItems.length > 0;
   $('#wsPlanCard').classList.toggle('hide', !hasPlan);
   $('#wsScanRuleHint').textContent = hasPlan
@@ -1939,7 +2081,7 @@ function renderClosedPage() {
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
           <button class="s warn" style="width:100%" onclick="requestEditClosedCabinet('${jsStr(c.key)}')">
-            ${isUnlocked ? '✏️ แก้ไขรายการ' : '🔑 แก้ไข (WT1234)'}
+            ${isUnlocked ? '✏️ แก้ไขรายการ' : '🔑 แก้ไข (ใส่รหัส)'}
           </button>
           <button class="s ok" style="width:100%" onclick="goSummaryCabinet('${jsStr(c.key)}')">
             📊 ดูสรุปใบเบิก
@@ -1972,7 +2114,7 @@ function submitPwdModal() {
   if (val !== EDIT_CLOSED_PASS) {
     $('#pwdInput').value = '';
     $('#pwdInput').focus();
-    return toast('⛔ รหัสผ่านไม่ถูกต้อง (ต้องใช้รหัส WT1234 เท่านั้น)', 1);
+    return toast('⛔ รหัสผ่านไม่ถูกต้อง', 1);
   }
   const key = pendingUnlockKey;
   closePwdModal();
@@ -2114,7 +2256,6 @@ function parse(raw) {
       ms: p[5].trim()
     };
   }
-  // รองรับกรณี QR เป็นเลขพาเลทเดี่ยวๆ
   if (s && !s.includes('|') && s.length <= 60) {
     return { lpn: s, line: '', code: '', mfg: '', exp: '', ms: '' };
   }
@@ -2297,7 +2438,6 @@ $('#save').onclick = async () => {
   const cab = getAllCabinets().find(c => c.key === activeWorkspaceKey);
   if (!cab) return toast('ไม่พบตู้ที่เลือก', 1);
 
-  // ตรวจสอบซ้ำอีกครั้งก่อนบันทึก: ถ้ามีแผนตู้โหลด พาเลทต้องตรงเท่านั้น
   validatePalletAgainstPlan();
   if (!qrPalletAllowed) {
     return toast('⛔ QR ไม่ตรงตามพาเลทที่อัพไว้ ไม่สามารถบันทึกได้', 1);
